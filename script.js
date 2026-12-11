@@ -54,7 +54,7 @@ function applyAccent(accent) {
 }
 
 applyTheme(savedTheme || (systemPrefersLight ? "light" : "dark"));
-applyAccent(savedAccent || "purple");
+applyAccent(savedAccent || "sunset");
 
 /* =========================================================
    LIGHT / DARK MODE BUTTON
@@ -121,7 +121,7 @@ document.addEventListener("click", (event) => {
 });
 
 /* =========================================================
-   MOBILE NAVIGATION
+   MOBILE NAVIGATION 
 ========================================================= */
 
 function closeMobileMenu() {
@@ -165,7 +165,7 @@ navLinks.forEach((link) => {
 });
 
 window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) {
+    if (window.innerWidth > 1100) {
         closeMobileMenu();
     }
 });
@@ -214,8 +214,15 @@ const revealObserver = new IntersectionObserver(
                 return;
             }
 
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+            const element = entry.target;
+            element.classList.add("visible");
+            observer.unobserve(element);
+
+            // Once the entrance has finished, drop the delay so hovers react instantly
+            const delay = parseFloat(element.style.getPropertyValue("--reveal-delay")) || 0;
+            window.setTimeout(() => {
+                element.style.setProperty("--reveal-delay", "0ms");
+            }, delay + 750);
         });
     },
     {
@@ -224,8 +231,7 @@ const revealObserver = new IntersectionObserver(
     }
 );
 
-revealElements.forEach((element, index) => {
-    element.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+revealElements.forEach((element) => {
     revealObserver.observe(element);
 });
 
@@ -234,8 +240,7 @@ revealElements.forEach((element, index) => {
 ========================================================= */
 
 projectCards.forEach((card) => {
-    const summaryButton = card.querySelector(".project-summary");
-    const arrow = card.querySelector(".project-arrow");
+    const summaryButton = card.querySelector(".work-summary");
 
     if (!summaryButton) {
         return;
@@ -246,13 +251,46 @@ projectCards.forEach((card) => {
 
         card.classList.toggle("expanded", !isExpanded);
         summaryButton.setAttribute("aria-expanded", String(!isExpanded));
-
-        if (arrow) {
-            arrow.textContent = isExpanded ? "⌄" : "⌃";
-        }
     });
 });
 
+
+/* =========================================================
+   STAGGERED REVEALS
+   Children of a [data-stagger] group fade in one after another.
+   Gaps are slightly uneven so it feels natural, and capped so
+   long lists never keep the user waiting.
+========================================================= */
+
+const staggerSteps = [0, 50, 95, 150, 190, 240, 280, 320];
+
+document.querySelectorAll("[data-stagger]").forEach((group) => {
+    Array.from(group.children).forEach((child, index) => {
+        const delay = staggerSteps[Math.min(index, staggerSteps.length - 1)];
+        child.style.setProperty("--reveal-delay", `${delay}ms`);
+    });
+});
+
+/* =========================================================
+   PROJECT FILTERS
+========================================================= */
+
+const filterButtons = document.querySelectorAll("[data-filter]");
+
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach((item) => {
+            item.classList.toggle("active", item === button);
+        });
+
+        projectCards.forEach((card) => {
+            const matches = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("is-hidden", !matches);
+        });
+    });
+});
 
 /* =========================================================
    PROJECT SCREENSHOT GALLERIES
@@ -311,4 +349,127 @@ document.addEventListener("keydown", (event) => {
 
 if (currentYearElement) {
     currentYearElement.textContent = new Date().getFullYear();
+}
+
+
+/* =========================================================
+   UI/UX DESIGN LIGHTBOX
+========================================================= */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxTitle = document.getElementById("lightboxTitle");
+const lightboxCount = document.getElementById("lightboxCount");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxThumbs = document.getElementById("lightboxThumbs");
+const lightboxPrev = document.getElementById("lightboxPrev");
+const lightboxNext = document.getElementById("lightboxNext");
+const lightboxClose = document.getElementById("lightboxClose");
+
+let lightboxItems = [];
+let lightboxIndex = 0;
+
+function showLightboxImage(index) {
+    if (!lightboxItems.length) {
+        return;
+    }
+
+    lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+    const item = lightboxItems[lightboxIndex];
+
+    lightboxImage.src = item.src;
+    lightboxImage.alt = item.caption;
+    lightboxCaption.textContent = item.caption;
+    lightboxCount.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+
+    lightboxThumbs.querySelectorAll("button").forEach((thumb, thumbIndex) => {
+        thumb.classList.toggle("active", thumbIndex === lightboxIndex);
+    });
+}
+
+function openLightbox(items, title, startIndex = 0) {
+    lightboxItems = items;
+    lightboxTitle.textContent = title;
+    lightboxThumbs.innerHTML = "";
+
+    items.forEach((item, index) => {
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.setAttribute("aria-label", item.caption);
+        thumb.innerHTML = `<img src="${item.src}" alt="">`;
+        thumb.addEventListener("click", () => showLightboxImage(index));
+        lightboxThumbs.appendChild(thumb);
+    });
+
+    showLightboxImage(startIndex);
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("menu-open");
+    lightboxClose.focus();
+}
+
+function closeLightbox() {
+    if (!lightbox.classList.contains("open") || lightbox.classList.contains("closing")) {
+        return;
+    }
+
+    // Exit is a little faster than the enter animation
+    lightbox.classList.add("closing");
+
+    window.setTimeout(() => {
+        lightbox.classList.remove("open", "closing");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("menu-open");
+    }, 160);
+}
+
+if (lightbox) {
+    document.querySelectorAll("[data-design-gallery]").forEach((card) => {
+        card.addEventListener("click", () => {
+            try {
+                const items = JSON.parse(card.dataset.designGallery);
+                openLightbox(items, card.dataset.designTitle || "Design");
+            } catch (error) {
+                console.error("Could not open design gallery", error);
+            }
+        });
+    });
+
+    document.querySelectorAll("[data-capstone-gallery]").forEach((card) => {
+        let capstoneItems = [];
+
+        try {
+            capstoneItems = JSON.parse(card.dataset.capstoneGallery);
+        } catch (error) {
+            console.error("Could not read capstone gallery", error);
+        }
+
+        card.querySelectorAll("[data-capstone-index]").forEach((button) => {
+            button.addEventListener("click", () => {
+                if (capstoneItems.length) {
+                    openLightbox(capstoneItems, "Visco Labs LIMS", Number(button.dataset.capstoneIndex) || 0);
+                }
+            });
+        });
+    });
+
+    lightboxPrev.addEventListener("click", () => showLightboxImage(lightboxIndex - 1));
+    lightboxNext.addEventListener("click", () => showLightboxImage(lightboxIndex + 1));
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (!lightbox.classList.contains("open")) {
+            return;
+        }
+
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowLeft") showLightboxImage(lightboxIndex - 1);
+        if (event.key === "ArrowRight") showLightboxImage(lightboxIndex + 1);
+    });
 }

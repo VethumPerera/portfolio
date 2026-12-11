@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-accent="purple">
+<html lang="en" data-theme="dark" data-accent="sunset">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Vethum Perera software engineering portfolio featuring Android applications, web systems, distributed computing projects, university coursework and GitHub repositories.">
+    <meta name="description" content="Vethum Perera, software engineer and UI/UX designer. Android apps, web systems, distributed computing projects and UI/UX design work.">
     <title>Vethum Perera | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
 
-    <!-- Background Effects -->
     <div class="background-effects" aria-hidden="true">
-        <div class="blur-orb orb-left"></div>
-        <div class="blur-orb orb-right"></div>
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
         <div class="grid-overlay"></div>
     </div>
 
@@ -26,17 +28,17 @@
             </a>
 
             <div class="nav-links" id="navLinks">
-                <a href="#home" class="active">Home</a>
-                <a href="#about">About</a>
+                <a href="#experience" class="active">Experience</a>
+                <a href="#capstone">Capstone</a>
+                <a href="#projects">Work</a>
+                <a href="#design">Design</a>
                 <a href="#education">Education</a>
-                <a href="#projects">Projects</a>
-                <a href="#github">GitHub</a>
                 <a href="#contact">Contact</a>
             </div>
 
             <div class="nav-actions">
                 <div class="theme-selector">
-                    <button class="icon-button selected-icon" id="paletteButton" type="button" aria-label="Open colour theme menu" aria-expanded="false">
+                    <button class="icon-button" id="paletteButton" type="button" aria-label="Open colour theme menu" aria-expanded="false">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M12 3a9 9 0 0 0 0 18h1.2a1.6 1.6 0 0 0 1.2-2.7 1.7 1.7 0 0 1 1.3-2.8H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5Z"></path>
                             <circle cx="7.5" cy="10" r="1"></circle>
@@ -47,897 +49,843 @@
                     </button>
 
                     <div class="theme-panel" id="themePanel">
-                        <p>Select Theme</p>
-
-                        <button class="theme-choice" data-accent-option="sunset" type="button">
-                            <span class="theme-dot sunset-dot"></span>
-                            Blue Orange
-                        </button>
-
-                        <button class="theme-choice" data-accent-option="gold" type="button">
-                            <span class="theme-dot gold-dot"></span>
-                            Golden
-                        </button>
-
-                        <button class="theme-choice" data-accent-option="cyan" type="button">
-                            <span class="theme-dot cyan-dot"></span>
-                            Cyan
-                        </button>
-
-                        <button class="theme-choice" data-accent-option="purple" type="button">
-                            <span class="theme-dot purple-dot"></span>
-                            Purple
-                        </button>
-
-                        <button class="theme-choice" data-accent-option="emerald" type="button">
-                            <span class="theme-dot emerald-dot"></span>
-                            Emerald
-                        </button>
-
-                        <button class="theme-choice" data-accent-option="rose" type="button">
-                            <span class="theme-dot rose-dot"></span>
-                            Rose
-                        </button>
+                        <p>Accent colour</p>
+                        <button class="theme-choice" data-accent-option="purple" type="button"><span class="theme-dot purple-dot"></span>Purple</button>
+                        <button class="theme-choice" data-accent-option="cyan" type="button"><span class="theme-dot cyan-dot"></span>Cyan</button>
+                        <button class="theme-choice" data-accent-option="emerald" type="button"><span class="theme-dot emerald-dot"></span>Emerald</button>
+                        <button class="theme-choice" data-accent-option="gold" type="button"><span class="theme-dot gold-dot"></span>Golden</button>
+                        <button class="theme-choice" data-accent-option="sunset" type="button"><span class="theme-dot sunset-dot"></span>Blue Orange</button>
+                        <button class="theme-choice" data-accent-option="rose" type="button"><span class="theme-dot rose-dot"></span>Rose</button>
                     </div>
                 </div>
 
                 <button class="icon-button" id="themeToggle" type="button" aria-label="Switch colour mode">
-                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z"></path>
-                    </svg>
-                    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2"></path>
-                        <path d="M12 20v2"></path>
-                        <path d="M4.9 4.9 6.3 6.3"></path>
-                        <path d="M17.7 17.7 19.1 19.1"></path>
-                        <path d="M2 12h2"></path>
-                        <path d="M20 12h2"></path>
-                        <path d="M6.3 17.7 4.9 19.1"></path>
-                        <path d="M19.1 4.9 17.7 6.3"></path>
-                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z"></path></svg>
+                    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path></svg>
                 </button>
 
-                <a href="VethumPerera_CV.pdf" class="nav-pill preview-pill" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
-                    </svg>
+                <a href="https://github.com/VethumPerera" class="icon-button" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.1-6-2.5"></path><path d="M15 22v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.8 0C5.6.3 4.5.6 4.5.6a4.9 4.9 0 0 0-.1 3.6A5.2 5.2 0 0 0 3 7.8c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.6V22"></path></svg>
+                </a>
+
+                <a href="https://www.linkedin.com/in/vethum-perera-3b71a5280/" class="icon-button" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </a>
+
+                <a href="VethumPerera_CV.pdf" class="nav-pill" target="_blank" rel="noopener noreferrer" aria-label="Preview CV">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                     preview
                 </a>
 
-                <a href="VethumPerera_CV.pdf" class="nav-pill download-pill" download>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 3v12"></path>
-                        <path d="m7 10 5 5 5-5"></path>
-                        <path d="M5 21h14"></path>
-                    </svg>
+                <a href="VethumPerera_CV.pdf" class="nav-cv" download>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
                     download
                 </a>
 
-                <a href="https://github.com/VethumPerera" class="round-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M9 19c-4.3 1.4-4.3-2.1-6-2.5"></path>
-                        <path d="M15 22v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.8 0C5.6.3 4.5.6 4.5.6a4.9 4.9 0 0 0-.1 3.6A5.2 5.2 0 0 0 3 7.8c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.6V22"></path>
-                    </svg>
-                </a>
-
-                <a href="https://www.linkedin.com/in/vethum-perera-3b71a5280/" class="round-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"></path>
-                        <rect x="2" y="9" width="4" height="12"></rect>
-                        <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                </a>
-
-                <span class="work-status">
-                    <span></span>
-                    open to work
-                </span>
+                <span class="work-status"><span class="pulse"></span>open to work</span>
 
                 <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open menu" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                    <span></span><span></span><span></span>
                 </button>
             </div>
         </div>
     </nav>
 
     <main>
-        <!-- Home / About Hero -->
+        <!-- Hero -->
         <header class="hero section-shell" id="home">
-            <section class="hero-left reveal" id="about">
-                <p class="eyebrow">About — where ideas meet code</p>
+            <div class="hero-left reveal">
+                <span class="status-chip"><span class="pulse"></span>Open to graduate roles · Colombo / Australia</span>
 
-                <h1>
-                    Hi, I'm Vethum Perera.
-                    <span class="gradient-word">building software projects</span>
-                </h1>
+                <h1>Vethum Perera<span class="accent-dot">.</span></h1>
 
-                <p class="hero-role">
-                    Software Engineering Undergraduate
+                <p class="hero-lead">
+                    Software engineer and UI/UX designer. I build Android apps, web systems and distributed tools,
+                    and I design <em class="serif-accent">the interfaces</em> for them.
                 </p>
 
-                <div class="hero-copy">
-                    <p>
-                        I am a Software Engineering undergraduate at Curtin Colombo with a strong interest in software engineering, Android development, distributed systems, cloud technologies and practical user-focused applications.
-                    </p>
-
-                    <p>
-                        I enjoy building practical projects that help me improve my programming, UI design, database, API integration, client-server communication, teamwork and problem-solving skills through real software development work.
-                    </p>
-                </div>
-
-
-
                 <div class="hero-buttons">
-                    <a href="#projects" class="big-button primary-action">
-                        view projects
-                        <span>→</span>
+                    <a href="#projects" class="btn btn-primary">
+                        View my work
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
                     </a>
-
-                    <a href="#education" class="big-button secondary-action">
-                        my education
+                    <a href="VethumPerera_CV.pdf" class="btn btn-ghost" download>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+                        Download CV
                     </a>
                 </div>
-            </section>
 
-            <section class="hero-right reveal">
-                <div class="available-tag">
-                    <span></span>
-                    available
+                <div class="stat-row" data-stagger>
+                    <div><strong>6+</strong><span>software projects</span></div>
+                    <div><strong>84</strong><span>Dean's List average</span></div>
+                    <div><strong>QA</strong><span>capstone integration lead</span></div>
+                    <div><strong>3</strong><span>UI/UX design projects</span></div>
                 </div>
+            </div>
+
+            <aside class="hero-right reveal" id="about">
+                <span class="available-tag"><span class="pulse"></span>available</span>
 
                 <div class="terminal-window">
                     <div class="terminal-top">
-                        <div class="terminal-dots">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
+                        <div class="terminal-dots"><span></span><span></span><span></span></div>
                         <p>terminal://vethum</p>
                     </div>
 
-                    <div class="ascii-box">
-<pre>
-██╗   ██╗██████╗ 
+                    <div class="terminal-body">
+<pre class="ascii">
+██╗   ██╗██████╗
 ██║   ██║██╔══██╗
 ██║   ██║██████╔╝
-╚██╗ ██╔╝██╔═══╝ 
- ╚████╔╝ ██║     
-  ╚═══╝  ╚═╝     
+╚██╗ ██╔╝██╔═══╝
+ ╚████╔╝ ██║
+  ╚═══╝  ╚═╝
 </pre>
-                        <p class="terminal-name">Perera</p>
-                        <ul>
-                            <li>&gt; projects shipped: 6+</li>
-                            <li>&gt; status: building</li>
-                            <li>&gt; stack: android / web / distributed systems</li>
+                        <p class="terminal-line"><span class="prompt">vethum@colombo</span>:<span class="path">~</span>$ whoami</p>
+                        <p class="terminal-out">Vethum Perera — B.Comp Software Engineering, Curtin Colombo</p>
+                        <p class="terminal-line"><span class="prompt">vethum@colombo</span>:<span class="path">~</span>$ cat focus.txt</p>
+                        <ul class="terminal-out">
+                            <li><span>projects</span> 6+ shipped</li>
+                            <li><span>stack</span> android / web / distributed systems</li>
+                            <li><span>work</span> seo analyst @ leadx</li>
+                            <li><span>design</span> ui / ux</li>
+                            <li><span>status</span> building<i class="cursor"></i></li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="terminal-date">2026</div>
-            </section>
+                <span class="terminal-date">2026</span>
+            </aside>
         </header>
 
-        <!-- Education -->
-        <section class="section section-shell" id="education">
-            <p class="eyebrow reveal">Education</p>
-            <h2 class="section-title reveal">Where I've <span>studied</span></h2>
-
-            <article class="education-card reveal">
-                <div class="education-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M22 10 12 5 2 10l10 5 10-5Z"></path>
-                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                    </svg>
-                </div>
-
-                <div>
-                    <div class="card-top-line">
-                        <div>
-                            <h3>Bachelor of Computing, Software Engineering</h3>
-                            <p>Curtin University, Colombo</p>
-                        </div>
-
-                        <span>Jul 2023 — Present</span>
-                    </div>
-
-                    <ul class="feature-list">
-                        <li>Coursework includes Android development, data structures and algorithms, UNIX systems programming, cloud computing, software architecture, databases, requirements engineering and capstone project development.</li>
-                        <li>Building a portfolio focused on university projects, Android applications and software engineering practice.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="education-card reveal">
-                <div class="education-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-1.5Z"></path>
-                        <path d="M8 7h7"></path>
-                        <path d="M8 11h7"></path>
-                        <path d="M8 15h5"></path>
-                    </svg>
-                </div>
-
-                <div>
-                    <div class="card-top-line">
-                        <div>
-                            <h3>School Education and Advanced Level Studies</h3>
-                            <p>Lyceum International School</p>
-                        </div>
-
-                        <span>2009 — 2023</span>
-                    </div>
-
-                    <ul class="feature-list">
-                        <li>Completed school education and Advanced Level studies before continuing into Software Engineering.</li>
-                        <li>Built a strong academic foundation while developing discipline, communication and teamwork skills.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="education-card reveal">
-                <div class="education-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M8 21h8"></path>
-                        <path d="M12 17v4"></path>
-                        <path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"></path>
-                        <path d="M5 4H3v3a3 3 0 0 0 3 3h1"></path>
-                        <path d="M19 4h2v3a3 3 0 0 1-3 3h-1"></path>
-                    </svg>
-                </div>
-
-                <div>
-                    <div class="card-top-line">
-                        <div>
-                            <h3>Badminton Captaincy and Leadership</h3>
-                            <p>Leadership / Sports Activity</p>
-                        </div>
-
-                        <span>Achievement</span>
-                    </div>
-
-                    <ul class="feature-list">
-                        <li>Developed leadership, responsibility and teamwork through badminton captaincy.</li>
-                        <li>Applies the same discipline, communication and team-focused mindset to software projects and group coursework.</li>
-                    </ul>
-                </div>
-            </article>
+        <!-- Skills marquee -->
+        <section class="marquee" aria-label="Skills">
+            <div class="marquee-track">
+                <span>Java</span><span>Kotlin</span><span>C</span><span>C#</span><span>Python</span><span>SQL</span>
+                <span>Android Studio</span><span>Jetpack</span><span>Room DB</span><span>Firebase</span><span>ASP.NET Core</span>
+                <span>WPF / WCF</span><span>REST APIs</span><span>Git / GitHub</span><span>Cloud Computing</span><span>Figma</span><span>UI/UX</span>
+                <span aria-hidden="true">Java</span><span aria-hidden="true">Kotlin</span><span aria-hidden="true">C</span><span aria-hidden="true">C#</span><span aria-hidden="true">Python</span><span aria-hidden="true">SQL</span>
+                <span aria-hidden="true">Android Studio</span><span aria-hidden="true">Jetpack</span><span aria-hidden="true">Room DB</span><span aria-hidden="true">Firebase</span><span aria-hidden="true">ASP.NET Core</span>
+                <span aria-hidden="true">WPF / WCF</span><span aria-hidden="true">REST APIs</span><span aria-hidden="true">Git / GitHub</span><span aria-hidden="true">Cloud Computing</span><span aria-hidden="true">Figma</span><span aria-hidden="true">UI/UX</span>
+            </div>
         </section>
 
-        <!-- Skills -->
-        <section class="skills-loop-section section-shell reveal">
-            <p class="eyebrow">Technical Skills</p>
-            <h2 class="section-title">Tools I Work With</h2>
-            <div class="skills-marquee">
-                <div class="skills-track">
-                    <span>Java</span><span>Kotlin</span><span>Python</span><span>C</span><span>C#</span><span>SQL</span><span>Android Development</span><span>Firebase</span><span>REST APIs</span><span>ASP.NET Core</span><span>WPF/WCF</span><span>Room Database</span><span>Git & GitHub</span><span>Cloud Computing</span><span>UI/UX Design</span>
-                    <span>Java</span><span>Kotlin</span><span>Python</span><span>C</span><span>C#</span><span>SQL</span><span>Android Development</span><span>Firebase</span><span>REST APIs</span><span>ASP.NET Core</span><span>WPF/WCF</span><span>Room Database</span><span>Git & GitHub</span><span>Cloud Computing</span><span>UI/UX Design</span>
-                </div>
+
+        <!-- Experience -->
+        <section class="section section-shell" id="experience">
+            <p class="eyebrow reveal">Experience</p>
+            <h2 class="section-title reveal">Where I've <em class="serif-accent">worked</em></h2>
+            <p class="section-subtitle reveal">Part-time work alongside my degree, on real websites and with real people relying on the results.</p>
+
+            <div class="exp-list" data-stagger>
+                <article class="exp-card reveal">
+                    <div class="exp-head">
+                        <span class="exp-logo leadx-logo">LX</span>
+                        <div class="exp-title">
+                            <h3>SEO Analyst <span class="exp-type">Part-time</span></h3>
+                            <p class="exp-company"><a href="https://leadx.site" target="_blank" rel="noopener noreferrer">LeadX ↗</a></p>
+                            <p class="exp-place">Digital marketing &amp; web development agency · Colombo</p>
+                        </div>
+                        <span class="exp-date">2026 — Present</span>
+                    </div>
+
+                    <ul class="exp-points">
+                        <li>Set up the full technical SEO stack for leadx.site: Google Search Console, Google Analytics, a submitted sitemap and schema markup.</li>
+                        <li>Added a blog system to the React (Vite) site and published the first post to build organic search traffic.</li>
+                        <li>Set up the Google Business Profile and Google Ads to strengthen branded search, with the goal of ranking first for the brand name.</li>
+                        <li>Work with the team through a branch and pull request workflow on GitHub. Client websites are next once the LeadX site is done.</li>
+                    </ul>
+
+                    <div class="project-tags">
+                        <span>Technical SEO</span><span>Search Console</span><span>Google Analytics</span><span>Schema Markup</span><span>Google Ads</span><span>React</span><span>Vite</span><span>Git</span>
+                    </div>
+                </article>
+
+                <article class="exp-card reveal">
+                    <div class="exp-head">
+                        <span class="exp-logo tutor-logo">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                        </span>
+                        <div class="exp-title">
+                            <h3>Private Tutor <span class="exp-type">Part-time</span></h3>
+                            <p class="exp-company">Edexcel O/L</p>
+                            <p class="exp-place">One-to-one tutoring · Colombo</p>
+                        </div>
+                        <span class="exp-date">2023 — 2025</span>
+                    </div>
+
+                    <ul class="exp-points">
+                        <li>Tutored two students through their Edexcel O/L exams. Both students achieved A grades.</li>
+                        <li>Planned lessons around each student's weak areas and tracked progress with past papers.</li>
+                    </ul>
+                </article>
             </div>
+        </section>
+
+        <!-- Capstone -->
+        <section class="section section-shell" id="capstone">
+            <p class="eyebrow reveal">Featured · Capstone project</p>
+            <h2 class="section-title reveal">Visco Labs <em class="serif-accent">LIMS</em></h2>
+            <p class="section-subtitle reveal">A web-based laboratory information management system for water-testing labs, built by a team of four for Curtin's final-year capstone. I was the Integration &amp; QA Lead.</p>
+
+            <article class="capstone-card reveal" data-capstone-gallery="[{&quot;src&quot;: &quot;images/Projects/capstone/capstone-01-login.webp&quot;, &quot;caption&quot;: &quot;Sign-in page&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-02-dashboard.webp&quot;, &quot;caption&quot;: &quot;Lab Manager dashboard with turnaround time, critical alerts and sample throughput&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-03-reagents.webp&quot;, &quot;caption&quot;: &quot;Reagent inventory with stock levels, expiry dates and low-stock status&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-04-reagent-form.webp&quot;, &quot;caption&quot;: &quot;Add Reagent form with a live stock status preview&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-05-notifications.webp&quot;, &quot;caption&quot;: &quot;Notification panel with real-time low-stock alerts&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-06-audit-ledger.webp&quot;, &quot;caption&quot;: &quot;Master Audit Ledger after Verify Chain confirmed the SHA-256 chain is valid&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-07-user-management.webp&quot;, &quot;caption&quot;: &quot;User management with roles, assigned plants and account status&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-08-sample-registration.webp&quot;, &quot;caption&quot;: &quot;Sample registration with an auto-generated sample ID and intake summary&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-09-bulk-entry.webp&quot;, &quot;caption&quot;: &quot;Bulk result entry checking each value against its limits&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-10-analytical-trends.webp&quot;, &quot;caption&quot;: &quot;Analytical trends for pH with the WHO limit line and pass/fail split&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-11-reporting-center.webp&quot;, &quot;caption&quot;: &quot;Reporting and export center with PDF and CSV export&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-12-dynamic-parameters.webp&quot;, &quot;caption&quot;: &quot;Dynamic parameters: units and limits for each analyte, set at runtime&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-13-plant-team-setup.webp&quot;, &quot;caption&quot;: &quot;Plant and team setup&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-14-api-keys.webp&quot;, &quot;caption&quot;: &quot;Scoped API keys for outside systems, shown with masked prefixes&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-15-system-health.webp&quot;, &quot;caption&quot;: &quot;System health monitor with database pool and live console&quot;}, {&quot;src&quot;: &quot;images/Projects/capstone/capstone-16-archive.webp&quot;, &quot;caption&quot;: &quot;Audit ledger lab view with each committed result and its proof hash&quot;}]">
+                <div class="capstone-showcase">
+                    <button class="cap-main" type="button" data-capstone-index="1" aria-label="Open dashboard screenshot">
+                        <span class="browser-bar"><i></i><i></i><i></i><span>visco-labs-lims / dashboard</span></span>
+                        <img src="images/Projects/capstone/capstone-02-dashboard.webp" alt="Visco Labs LIMS Lab Manager dashboard">
+                    </button>
+
+                    <div class="cap-thumbs">
+                        <button class="cap-thumb" type="button" data-capstone-index="2" aria-label="Reagent inventory with stock levels, expiry dates and low-stock status">
+                            <img src="images/Projects/capstone/capstone-03-reagents.webp" alt="" loading="lazy">
+                        </button>
+                        <button class="cap-thumb" type="button" data-capstone-index="4" aria-label="Notification panel with real-time low-stock alerts">
+                            <img src="images/Projects/capstone/capstone-05-notifications.webp" alt="" loading="lazy">
+                        </button>
+                        <button class="cap-thumb" type="button" data-capstone-index="5" aria-label="Master Audit Ledger after Verify Chain confirmed the SHA-256 chain is valid">
+                            <img src="images/Projects/capstone/capstone-06-audit-ledger.webp" alt="" loading="lazy">
+                        </button>
+                        <button class="cap-thumb" type="button" data-capstone-index="8" aria-label="Bulk result entry checking each value against its limits">
+                            <img src="images/Projects/capstone/capstone-09-bulk-entry.webp" alt="" loading="lazy">
+                        </button>
+                        <button class="cap-thumb" type="button" data-capstone-index="9" aria-label="Analytical trends for pH with the WHO limit line and pass/fail split">
+                            <img src="images/Projects/capstone/capstone-10-analytical-trends.webp" alt="" loading="lazy">
+                        </button>
+                        <button class="cap-thumb" type="button" data-capstone-index="10" aria-label="Reporting and export center with PDF and CSV export">
+                            <img src="images/Projects/capstone/capstone-11-reporting-center.webp" alt="" loading="lazy">
+                        </button>
+                        <button class="cap-all" type="button" data-capstone-index="0">
+                            <strong>16</strong>
+                            <span>View all screens</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="capstone-body">
+                    <div class="capstone-main">
+                        <div class="capstone-meta">
+                            <span class="cat-chip">Team project</span>
+                            <span>Curtin CCP2 · 2026</span>
+                            <span class="dot-sep"></span>
+                            <span>Integration &amp; QA Lead</span>
+                        </div>
+
+                        <p class="capstone-lead">
+                            The system covers sample registration, validated bulk result entry, trend charts against WHO limits,
+                            reagent stock alerts and a tamper-evident audit ledger. I owned the integration layer between the
+                            frontend and the API, the notification system and the testing strategy.
+                        </p>
+
+                        <h3 class="detail-heading">What I built</h3>
+                        <ul class="capstone-points">
+                            <li><strong>Integration layer:</strong> the protected dashboard shell, an API client with silent token refresh, and role-based route guards.</li>
+                            <li><strong>Tamper-evident ledger:</strong> SHA-256 hash chaining on every write, with an integrity check on read.</li>
+                            <li><strong>QR codes:</strong> sample QR code generation and a scanned-code validation middleware on the API.</li>
+                            <li><strong>Lab and admin pages:</strong> reagent management with low-stock alerts, the audit log viewer with CSV export, and user management.</li>
+                            <li><strong>Real-time notifications:</strong> the in-app notification panel, pushed live with server-sent events.</li>
+                            <li><strong>Testing:</strong> the Cypress end-to-end suite, and Merge Master for Sprint 1.</li>
+                        </ul>
+
+                        <div class="project-tags">
+                            <span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>JWT</span><span>SSE</span><span>Jest</span><span>Vitest</span><span>Cypress</span><span>Docker</span><span>Bitbucket Pipelines</span>
+                        </div>
+
+                        <div class="source-row">
+                            <span>Private university repository · demo available on request</span>
+                        </div>
+                    </div>
+
+                    <aside class="capstone-side">
+                        <div class="arch">
+                            <p class="arch-label">System tiers</p>
+                            <div class="arch-box">Presentation · React + TypeScript</div>
+                            <span class="arch-line"></span>
+                            <div class="arch-box arch-mine">
+                                Integration layer
+                                <small>my tier — API client, auth guards, QR, notifications</small>
+                            </div>
+                            <div class="arch-split">
+                                <span class="arch-line"></span>
+                                <span class="arch-line"></span>
+                            </div>
+                            <div class="arch-row">
+                                <div class="arch-box">Express REST API</div>
+                                <div class="arch-box">Live alerts (SSE)</div>
+                            </div>
+                            <span class="arch-line"></span>
+                            <div class="arch-box arch-db">PostgreSQL 16</div>
+                        </div>
+
+                        <div class="capstone-stats">
+                            <div><strong>358/358</strong><span>backend unit tests</span></div>
+                            <div><strong>292/292</strong><span>frontend tests</span></div>
+                            <div class="stat-wide"><strong>14/14</strong><span>Cypress end-to-end tests</span></div>
+                        </div>
+                        <p class="capstone-note">Unit and frontend counts from the final run (Dec 2026). Cypress result from Milestone 4.</p>
+                    </aside>
+                </div>
+            </article>
         </section>
 
         <!-- Projects -->
         <section class="section section-shell" id="projects">
-            <div class="section-heading-row">
+            <div class="section-head">
                 <div>
-                    <p class="eyebrow reveal">Projects</p>
-                    <h2 class="section-title reveal">Selected Work</h2>
-                    <p class="section-subtitle reveal">Click a project card to expand and view screenshots, feature walkthroughs and project details.</p>
+                    <p class="eyebrow reveal">Software projects</p>
+                    <h2 class="section-title reveal">Other things I've <em class="serif-accent">built</em></h2>
+                    <p class="section-subtitle reveal">Open a project to see screenshots, a feature walkthrough and source links.</p>
                 </div>
 
-                <div class="filter-tabs reveal" aria-label="Project filters">
-                    <button type="button" class="active">All</button>
-                    <button type="button">Shipped</button>
-                    <button type="button">In Progress</button>
-                    <button type="button">Archived</button>
+                <div class="filter-tabs reveal" role="tablist" aria-label="Project filters">
+                    <button type="button" class="active" data-filter="all">All</button>
+                    <button type="button" data-filter="android">Android</button>
+                    <button type="button" data-filter="web">Web</button>
+                    <button type="button" data-filter="systems">Systems</button>
                 </div>
             </div>
 
-            <div class="projects-stack">
-                <!-- Tourist Attractions -->
-                <article class="showcase-card reveal" data-project-card>
-                    <button class="project-summary" type="button" aria-expanded="false">
-                        <div class="project-bg tourist-bg"></div>
-                        <div class="project-overlay"></div>
-
-                        <div class="project-summary-content">
-                            <div class="project-labels">
-                                <span class="featured-label">Featured</span>
-                                <span class="shipped-label"><span></span> completed</span>
+            <div class="work-list" data-stagger>
+                <article class="work-card reveal" data-project-card data-category="android">
+                    <button class="work-summary" type="button" aria-expanded="false">
+                        <span class="work-index">01</span>
+                        <div class="work-text">
+                            <div class="work-meta">
+                                <span class="cat-chip">Android</span>
+                                <span>Android Application</span>
+                                <span class="dot-sep"></span>
+                                <span>2026</span>
                             </div>
-
-                            <p class="project-date">2026</p>
-                            <p class="project-owner">Android Application</p>
-
                             <h3>Tourist Attractions</h3>
-
                             <p>Android application for exploring tourist destinations in Sri Lanka with dynamic search, category filtering, favourites, detail screens and a browser-based Learn More option.</p>
-
-                            <div class="project-tags">
-                                <span>Kotlin</span>
-                                <span>Android Studio</span>
-                                <span>XML</span>
-                                <span>RecyclerView</span>
-                                <span>ViewModel</span>
-                                <span>LiveData</span>
-                            </div>
-
-                            <small>Click for details & screenshots</small>
+                            <div class="project-tags"><span>Kotlin</span><span>Android Studio</span><span>XML</span><span>RecyclerView</span><span>ViewModel</span><span>LiveData</span></div>
                         </div>
-
-                        <span class="project-arrow">⌄</span>
+                        <div class="work-thumb phone">
+                            <img src="images/Projects/tourist-attractions/tourist-01-home.png" alt="" loading="lazy">
+                        </div>
+                        <span class="project-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
                     </button>
-
                     <div class="project-details">
                         <div class="details-inner">
-                            <p class="detail-heading">Screenshots</p>
+<p class="detail-heading">Screenshots</p>
+<div class="project-gallery" data-project-gallery="">
+<figure class="screenshot-main app-screenshot-frame phone-frame">
+<img alt="Tourist Attractions home screen showing a list of popular destinations in Sri Lanka" class="main-project-image" src="images/Projects/tourist-attractions/tourist-01-home.png"/>
+<figcaption class="main-project-caption">Home screen listing popular destinations with search, category filters and favourite controls.</figcaption>
+</figure>
+<div aria-label="Tourist Attractions screenshot gallery" class="screenshot-strip image-strip">
+<button class="active" data-gallery-caption="Home screen listing popular destinations with search, category filters and favourite controls." data-gallery-image="images/Projects/tourist-attractions/tourist-01-home.png" type="button">
+<img alt="Tourist Attractions home screen showing a list of popular destinations in Sri Lanka" src="images/Projects/tourist-attractions/tourist-01-home.png"/>
+</button>
+<button data-gallery-caption="Dynamic search filters the destination list as the user types." data-gallery-image="images/Projects/tourist-attractions/tourist-02-search-yala.png" type="button">
+<img alt="Tourist Attractions search result for Yala" src="images/Projects/tourist-attractions/tourist-02-search-yala.png"/>
+</button>
+<button data-gallery-caption="Search and category filtering narrow the list to matching beach destinations." data-gallery-image="images/Projects/tourist-attractions/tourist-03-search-beaches.png" type="button">
+<img alt="Tourist Attractions beaches search result" src="images/Projects/tourist-attractions/tourist-03-search-beaches.png"/>
+</button>
+<button data-gallery-caption="Category filters allow users to browse destinations such as Cultural Sites." data-gallery-image="images/Projects/tourist-attractions/tourist-04-category-cultural.png" type="button">
+<img alt="Tourist Attractions cultural sites category filter" src="images/Projects/tourist-attractions/tourist-04-category-cultural.png"/>
+</button>
+<button data-gallery-caption="Tapping a destination opens a detail view with description, favourite status and action buttons." data-gallery-image="images/Projects/tourist-attractions/tourist-05-detail-view.png" type="button">
+<img alt="Tourist Attractions destination detail view" src="images/Projects/tourist-attractions/tourist-05-detail-view.png"/>
+</button>
+<button data-gallery-caption="Heart toggles update instantly in the list, clearly showing saved favourite destinations." data-gallery-image="images/Projects/tourist-attractions/tourist-06-favourite-list.png" type="button">
+<img alt="Tourist Attractions favourite hearts in destination list" src="images/Projects/tourist-attractions/tourist-06-favourite-list.png"/>
+</button>
+<button data-gallery-caption="The favourites filter shows only the destinations saved by the user." data-gallery-image="images/Projects/tourist-attractions/tourist-07-favourites-filter.png" type="button">
+<img alt="Tourist Attractions favourites filter screen" src="images/Projects/tourist-attractions/tourist-07-favourites-filter.png"/>
+</button>
+</div>
+</div>
+<div class="key-features-box">
+<p class="detail-heading">Feature Walkthrough</p>
+<ul>
+<li>Home screen lists all destinations.</li>
+<li>Search bar filters results dynamically as the user types.</li>
+<li>Category chips narrow the list, such as Beaches or Cultural Sites.</li>
+<li>Tapping an item opens a destination detail screen.</li>
+<li>Learn More opens a Google Search result for the selected destination.</li>
+<li>Heart button toggles favourites and updates instantly in the list.</li>
+<li>Favourite filter displays only saved destinations.</li>
+</ul>
+</div>
+<div class="source-row">
+<a href="https://github.com/VethumPerera/tourist-attractions-android" rel="noopener noreferrer" target="_blank">source ↗</a>
+<span>Android app preview shown through screenshots</span>
+</div>
 
-                            <div class="project-gallery" data-project-gallery>
-                                <figure class="screenshot-main app-screenshot-frame phone-frame">
-                                    <img
-                                        class="main-project-image"
-                                        src="images/Projects/tourist-attractions/tourist-01-home.png"
-                                        alt="Tourist Attractions home screen showing a list of popular destinations in Sri Lanka"
-                                    >
-                                    <figcaption class="main-project-caption">Home screen listing popular destinations with search, category filters and favourite controls.</figcaption>
-                                </figure>
-
-                                <div class="screenshot-strip image-strip" aria-label="Tourist Attractions screenshot gallery">
-                                    <button class="active" type="button" data-gallery-image="images/Projects/tourist-attractions/tourist-01-home.png" data-gallery-caption="Home screen listing popular destinations with search, category filters and favourite controls.">
-                                        <img src="images/Projects/tourist-attractions/tourist-01-home.png" alt="Tourist Attractions home screen showing a list of popular destinations in Sri Lanka">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/tourist-attractions/tourist-02-search-yala.png" data-gallery-caption="Dynamic search filters the destination list as the user types.">
-                                        <img src="images/Projects/tourist-attractions/tourist-02-search-yala.png" alt="Tourist Attractions search result for Yala">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/tourist-attractions/tourist-03-search-beaches.png" data-gallery-caption="Search and category filtering narrow the list to matching beach destinations.">
-                                        <img src="images/Projects/tourist-attractions/tourist-03-search-beaches.png" alt="Tourist Attractions beaches search result">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/tourist-attractions/tourist-04-category-cultural.png" data-gallery-caption="Category filters allow users to browse destinations such as Cultural Sites.">
-                                        <img src="images/Projects/tourist-attractions/tourist-04-category-cultural.png" alt="Tourist Attractions cultural sites category filter">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/tourist-attractions/tourist-05-detail-view.png" data-gallery-caption="Tapping a destination opens a detail view with description, favourite status and action buttons.">
-                                        <img src="images/Projects/tourist-attractions/tourist-05-detail-view.png" alt="Tourist Attractions destination detail view">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/tourist-attractions/tourist-06-favourite-list.png" data-gallery-caption="Heart toggles update instantly in the list, clearly showing saved favourite destinations.">
-                                        <img src="images/Projects/tourist-attractions/tourist-06-favourite-list.png" alt="Tourist Attractions favourite hearts in destination list">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/tourist-attractions/tourist-07-favourites-filter.png" data-gallery-caption="The favourites filter shows only the destinations saved by the user.">
-                                        <img src="images/Projects/tourist-attractions/tourist-07-favourites-filter.png" alt="Tourist Attractions favourites filter screen">
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="key-features-box">
-                                <p class="detail-heading">Feature Walkthrough</p>
-                                <ul>
-                                    <li>Home screen lists all destinations.</li>
-                                    <li>Search bar filters results dynamically as the user types.</li>
-                                    <li>Category chips narrow the list, such as Beaches or Cultural Sites.</li>
-                                    <li>Tapping an item opens a destination detail screen.</li>
-                                    <li>Learn More opens a Google Search result for the selected destination.</li>
-                                    <li>Heart button toggles favourites and updates instantly in the list.</li>
-                                    <li>Favourite filter displays only saved destinations.</li>
-                                </ul>
-                            </div>
-
-                            <div class="source-row">
-                                <a href="https://github.com/VethumPerera/tourist-attractions-android" target="_blank" rel="noopener noreferrer">source ↗</a>
-                                <span>Android app preview shown through screenshots</span>
-                            </div>
                         </div>
                     </div>
                 </article>
-
-                <!-- PocketLibrary -->
-                <article class="showcase-card reveal" data-project-card>
-                    <button class="project-summary" type="button" aria-expanded="false">
-                        <div class="project-bg library-bg"></div>
-                        <div class="project-overlay"></div>
-
-                        <div class="project-summary-content">
-                            <div class="project-labels">
-                                <span class="featured-label">Featured</span>
-                                <span class="shipped-label"><span></span> completed</span>
+                <article class="work-card reveal" data-project-card data-category="android">
+                    <button class="work-summary" type="button" aria-expanded="false">
+                        <span class="work-index">02</span>
+                        <div class="work-text">
+                            <div class="work-meta">
+                                <span class="cat-chip">Android</span>
+                                <span>Android Application</span>
+                                <span class="dot-sep"></span>
+                                <span>2026</span>
                             </div>
-
-                            <p class="project-date">2026</p>
-                            <p class="project-owner">Android Application</p>
-
                             <h3>PocketLibrary</h3>
-
                             <p>Offline-first personal library app for searching books online, saving books locally, adding manual entries, editing saved books, adding personal photos and syncing data with Firebase.</p>
-
-                            <div class="project-tags">
-                                <span>Kotlin</span>
-                                <span>Android Studio</span>
-                                <span>Room DB</span>
-                                <span>Firebase</span>
-                                <span>Volley</span>
-                                <span>Picasso</span>
-                                <span>RecyclerView</span>
-                                <span>ViewModel</span>
-                            </div>
-
-                            <small>Click for details & screenshots</small>
+                            <div class="project-tags"><span>Kotlin</span><span>Android Studio</span><span>Room DB</span><span>Firebase</span><span>Volley</span><span>Picasso</span><span>RecyclerView</span><span>ViewModel</span></div>
                         </div>
-
-                        <span class="project-arrow">⌄</span>
+                        <div class="work-thumb phone">
+                            <img src="images/Projects/pocket-library/pocket-01-online-api-search.png" alt="" loading="lazy">
+                        </div>
+                        <span class="project-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
                     </button>
-
                     <div class="project-details">
                         <div class="details-inner">
-                            <p class="detail-heading">Screenshots</p>
+<p class="detail-heading">Screenshots</p>
+<div class="project-gallery" data-project-gallery="">
+<figure class="screenshot-main app-screenshot-frame library-frame">
+<img alt="PocketLibrary online API search results with book covers" class="main-project-image" src="images/Projects/pocket-library/pocket-01-online-api-search.png"/>
+<figcaption class="main-project-caption">Online API search results are fetched dynamically and displayed with book cover images.</figcaption>
+</figure>
+<div aria-label="PocketLibrary screenshot gallery" class="screenshot-strip image-strip">
+<button class="active" data-gallery-caption="Online API search results are fetched dynamically and displayed with book cover images." data-gallery-image="images/Projects/pocket-library/pocket-01-online-api-search.png" type="button">
+<img alt="PocketLibrary online API search results with book covers" src="images/Projects/pocket-library/pocket-01-online-api-search.png"/>
+</button>
+<button data-gallery-caption="Offline My Library mode shows locally saved books and allows searching within the saved collection." data-gallery-image="images/Projects/pocket-library/pocket-02-my-library-search.png" type="button">
+<img alt="PocketLibrary offline My Library mode" src="images/Projects/pocket-library/pocket-02-my-library-search.png"/>
+</button>
+<button data-gallery-caption="Scoped runtime permission request appears when the user chooses Add Photo." data-gallery-image="images/Projects/pocket-library/pocket-03-camera-permission.png" type="button">
+<img alt="PocketLibrary camera permission request" src="images/Projects/pocket-library/pocket-03-camera-permission.png"/>
+</button>
+<button data-gallery-caption="Saved books can be edited and updated with personal photos." data-gallery-image="images/Projects/pocket-library/pocket-04-edited-book-photo.png" type="button">
+<img alt="PocketLibrary edited book with personal photo" src="images/Projects/pocket-library/pocket-04-edited-book-photo.png"/>
+</button>
+<button data-gallery-caption="Firebase synchronization confirms when favourite or saved book data is synced." data-gallery-image="images/Projects/pocket-library/pocket-05-firebase-sync.png" type="button">
+<img alt="PocketLibrary Firebase synchronization toast" src="images/Projects/pocket-library/pocket-05-firebase-sync.png"/>
+</button>
+<button data-gallery-caption="Manual entries are added to Firebase with fields such as title, author, year and manual entry status." data-gallery-image="images/Projects/pocket-library/pocket-06-firebase-manual-entry.png" type="button">
+<img alt="PocketLibrary manual entry in Firebase database" src="images/Projects/pocket-library/pocket-06-firebase-manual-entry.png"/>
+</button>
+</div>
+</div>
+<div class="key-features-box">
+<p class="detail-heading">Feature Walkthrough</p>
+<ul>
+<li>Online API search fetches book results dynamically and displays cover images.</li>
+<li>My Library mode allows users to view and search locally saved books.</li>
+<li>Users can manually add books when they are not found through the API.</li>
+<li>Saved books can be edited, deleted, shared and updated with personal photos.</li>
+<li>Add Photo uses a scoped runtime camera permission request.</li>
+<li>Room database supports local storage while Firebase synchronizes saved data.</li>
+<li>Firebase records manual entries and synced favourite/book information.</li>
+</ul>
+</div>
+<div class="source-row">
+<a href="https://github.com/VethumPerera/pocket-library-android" rel="noopener noreferrer" target="_blank">source ↗</a>
+<span>Android app preview shown through screenshots</span>
+</div>
 
-                            <div class="project-gallery" data-project-gallery>
-                                <figure class="screenshot-main app-screenshot-frame library-frame">
-                                    <img
-                                        class="main-project-image"
-                                        src="images/Projects/pocket-library/pocket-01-online-api-search.png"
-                                        alt="PocketLibrary online API search results with book covers"
-                                    >
-                                    <figcaption class="main-project-caption">Online API search results are fetched dynamically and displayed with book cover images.</figcaption>
-                                </figure>
-
-                                <div class="screenshot-strip image-strip" aria-label="PocketLibrary screenshot gallery">
-                                    <button class="active" type="button" data-gallery-image="images/Projects/pocket-library/pocket-01-online-api-search.png" data-gallery-caption="Online API search results are fetched dynamically and displayed with book cover images.">
-                                        <img src="images/Projects/pocket-library/pocket-01-online-api-search.png" alt="PocketLibrary online API search results with book covers">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/pocket-library/pocket-02-my-library-search.png" data-gallery-caption="Offline My Library mode shows locally saved books and allows searching within the saved collection.">
-                                        <img src="images/Projects/pocket-library/pocket-02-my-library-search.png" alt="PocketLibrary offline My Library mode">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/pocket-library/pocket-03-camera-permission.png" data-gallery-caption="Scoped runtime permission request appears when the user chooses Add Photo.">
-                                        <img src="images/Projects/pocket-library/pocket-03-camera-permission.png" alt="PocketLibrary camera permission request">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/pocket-library/pocket-04-edited-book-photo.png" data-gallery-caption="Saved books can be edited and updated with personal photos.">
-                                        <img src="images/Projects/pocket-library/pocket-04-edited-book-photo.png" alt="PocketLibrary edited book with personal photo">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/pocket-library/pocket-05-firebase-sync.png" data-gallery-caption="Firebase synchronization confirms when favourite or saved book data is synced.">
-                                        <img src="images/Projects/pocket-library/pocket-05-firebase-sync.png" alt="PocketLibrary Firebase synchronization toast">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/pocket-library/pocket-06-firebase-manual-entry.png" data-gallery-caption="Manual entries are added to Firebase with fields such as title, author, year and manual entry status.">
-                                        <img src="images/Projects/pocket-library/pocket-06-firebase-manual-entry.png" alt="PocketLibrary manual entry in Firebase database">
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="key-features-box">
-                                <p class="detail-heading">Feature Walkthrough</p>
-                                <ul>
-                                    <li>Online API search fetches book results dynamically and displays cover images.</li>
-                                    <li>My Library mode allows users to view and search locally saved books.</li>
-                                    <li>Users can manually add books when they are not found through the API.</li>
-                                    <li>Saved books can be edited, deleted, shared and updated with personal photos.</li>
-                                    <li>Add Photo uses a scoped runtime camera permission request.</li>
-                                    <li>Room database supports local storage while Firebase synchronizes saved data.</li>
-                                    <li>Firebase records manual entries and synced favourite/book information.</li>
-                                </ul>
-                            </div>
-
-                            <div class="source-row">
-                                <a href="https://github.com/VethumPerera/pocket-library-android" target="_blank" rel="noopener noreferrer">source ↗</a>
-                                <span>Android app preview shown through screenshots</span>
-                            </div>
                         </div>
                     </div>
                 </article>
-
-                <!-- Escape Game -->
-                <article class="showcase-card reveal" data-project-card>
-                    <button class="project-summary" type="button" aria-expanded="false">
-                        <div class="project-bg usp-bg"></div>
-                        <div class="project-overlay"></div>
-
-                        <div class="project-summary-content">
-                            <div class="project-labels">
-                                <span class="featured-label">Featured</span>
-                                <span class="shipped-label"><span></span> completed</span>
+                <article class="work-card reveal" data-project-card data-category="systems">
+                    <button class="work-summary" type="button" aria-expanded="false">
+                        <span class="work-index">03</span>
+                        <div class="work-text">
+                            <div class="work-meta">
+                                <span class="cat-chip">Systems</span>
+                                <span>UNIX Systems Programming</span>
+                                <span class="dot-sep"></span>
+                                <span>2026</span>
                             </div>
-
-                            <p class="project-date">2026</p>
-                            <p class="project-owner">UNIX Systems Programming</p>
-
                             <h3>Escape Game</h3>
-
                             <p>ASCII terminal-based game written in C where the player moves through a map, avoids independently moving enemies and reaches the goal using keyboard controls.</p>
-
-                            <div class="project-tags">
-                                <span>C</span>
-                                <span>Linux</span>
-                                <span>Makefile</span>
-                                <span>System Calls</span>
-                                <span>Terminal I/O</span>
-                                <span>fork()</span>
-                                <span>flock()</span>
-                                <span>nanosleep()</span>
-                            </div>
-
-                            <small>Click for details & screenshots</small>
+                            <div class="project-tags"><span>C</span><span>Linux</span><span>Makefile</span><span>System Calls</span><span>Terminal I/O</span><span>fork()</span><span>flock()</span><span>nanosleep()</span></div>
                         </div>
-
-                        <span class="project-arrow">⌄</span>
+                        <div class="work-thumb wide">
+                            <img src="images/Projects/usp-escape-game/usp-01-start-screen.png" alt="" loading="lazy">
+                        </div>
+                        <span class="project-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
                     </button>
-
                     <div class="project-details">
                         <div class="details-inner">
-                            <p class="detail-heading">Screenshots</p>
+<p class="detail-heading">Screenshots</p>
+<div class="project-gallery" data-project-gallery="">
+<figure class="screenshot-main app-screenshot-frame terminal-frame">
+<img alt="USP Escape Game start screen showing the ASCII map and movement instructions" class="main-project-image" src="images/Projects/usp-escape-game/usp-01-start-screen.png"/>
+<figcaption class="main-project-caption">Start screen after running ./escape map.txt, displaying the ASCII map, player, enemies, goal and movement controls.</figcaption>
+</figure>
+<div aria-label="Escape Game screenshot gallery" class="screenshot-strip image-strip">
+<button class="active" data-gallery-caption="Start screen after running ./escape map.txt, displaying the ASCII map, player, enemies, goal and movement controls." data-gallery-image="images/Projects/usp-escape-game/usp-01-start-screen.png" type="button">
+<img alt="USP Escape Game start screen showing the ASCII map and movement instructions" src="images/Projects/usp-escape-game/usp-01-start-screen.png"/>
+</button>
+<button data-gallery-caption="Player reaches the goal and the game shows the winning outcome before quitting." data-gallery-image="images/Projects/usp-escape-game/usp-02-player-wins.png" type="button">
+<img alt="USP Escape Game player wins outcome" src="images/Projects/usp-escape-game/usp-02-player-wins.png"/>
+</button>
+<button data-gallery-caption="Losing state triggered when the wolf reaches the player and ends the game." data-gallery-image="images/Projects/usp-escape-game/usp-03-wolf-game-over.png" type="button">
+<img alt="USP Escape Game wolf game over outcome" src="images/Projects/usp-escape-game/usp-03-wolf-game-over.png"/>
+</button>
+<button data-gallery-caption="Losing state triggered when the snake reaches the player and ends the game." data-gallery-image="images/Projects/usp-escape-game/usp-04-snake-game-over.png" type="button">
+<img alt="USP Escape Game snake game over outcome" src="images/Projects/usp-escape-game/usp-04-snake-game-over.png"/>
+</button>
+</div>
+</div>
+<div class="key-features-box">
+<p class="detail-heading">Feature Walkthrough</p>
+<ul>
+<li>Runs from the terminal using the command ./escape map.txt.</li>
+<li>Reads a map text file and builds a playable 2D ASCII map from numeric object values.</li>
+<li>Displays map borders, walls, player, goal, snake and wolf using required terminal characters.</li>
+<li>Uses immediate keyboard movement controls with w, s, a and d for player movement.</li>
+<li>Snake and wolf move independently using process logic and delayed movement timing.</li>
+<li>Game ends when the player reaches the goal or when an enemy catches the player.</li>
+<li>Private source code because this was completed as an assessed university assignment.</li>
+</ul>
+</div>
+<div class="source-row private-source-row">
+<span>Private repository</span>
+<span>Project preview shown through terminal screenshots</span>
+</div>
 
-                            <div class="project-gallery" data-project-gallery>
-                                <figure class="screenshot-main app-screenshot-frame terminal-frame">
-                                    <img
-                                        class="main-project-image"
-                                        src="images/Projects/usp-escape-game/usp-01-start-screen.png"
-                                        alt="USP Escape Game start screen showing the ASCII map and movement instructions"
-                                    >
-                                    <figcaption class="main-project-caption">Start screen after running ./escape map.txt, displaying the ASCII map, player, enemies, goal and movement controls.</figcaption>
-                                </figure>
-
-                                <div class="screenshot-strip image-strip" aria-label="Escape Game screenshot gallery">
-                                    <button class="active" type="button" data-gallery-image="images/Projects/usp-escape-game/usp-01-start-screen.png" data-gallery-caption="Start screen after running ./escape map.txt, displaying the ASCII map, player, enemies, goal and movement controls.">
-                                        <img src="images/Projects/usp-escape-game/usp-01-start-screen.png" alt="USP Escape Game start screen showing the ASCII map and movement instructions">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/usp-escape-game/usp-02-player-wins.png" data-gallery-caption="Player reaches the goal and the game shows the winning outcome before quitting.">
-                                        <img src="images/Projects/usp-escape-game/usp-02-player-wins.png" alt="USP Escape Game player wins outcome">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/usp-escape-game/usp-03-wolf-game-over.png" data-gallery-caption="Losing state triggered when the wolf reaches the player and ends the game.">
-                                        <img src="images/Projects/usp-escape-game/usp-03-wolf-game-over.png" alt="USP Escape Game wolf game over outcome">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/usp-escape-game/usp-04-snake-game-over.png" data-gallery-caption="Losing state triggered when the snake reaches the player and ends the game.">
-                                        <img src="images/Projects/usp-escape-game/usp-04-snake-game-over.png" alt="USP Escape Game snake game over outcome">
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="key-features-box">
-                                <p class="detail-heading">Feature Walkthrough</p>
-                                <ul>
-                                    <li>Runs from the terminal using the command ./escape map.txt.</li>
-                                    <li>Reads a map text file and builds a playable 2D ASCII map from numeric object values.</li>
-                                    <li>Displays map borders, walls, player, goal, snake and wolf using required terminal characters.</li>
-                                    <li>Uses immediate keyboard movement controls with w, s, a and d for player movement.</li>
-                                    <li>Snake and wolf move independently using process logic and delayed movement timing.</li>
-                                    <li>Game ends when the player reaches the goal or when an enemy catches the player.</li>
-                                    <li>Private source code because this was completed as an assessed university assignment.</li>
-                                </ul>
-                            </div>
-
-                            <div class="source-row private-source-row">
-                                <span>Private repository</span>
-                                <span>Project preview shown through terminal screenshots</span>
-                            </div>
                         </div>
                     </div>
                 </article>
-
-                <!-- Mortal Kombat X Online Gaming Lobby -->
-                <article class="showcase-card reveal" data-project-card>
-                    <button class="project-summary" type="button" aria-expanded="false">
-                        <div class="project-bg mkx-bg"></div>
-                        <div class="project-overlay"></div>
-
-                        <div class="project-summary-content">
-                            <div class="project-labels">
-                                <span class="featured-label">Featured</span>
-                                <span class="shipped-label"><span></span> completed</span>
+                <article class="work-card reveal" data-project-card data-category="systems">
+                    <button class="work-summary" type="button" aria-expanded="false">
+                        <span class="work-index">04</span>
+                        <div class="work-text">
+                            <div class="work-meta">
+                                <span class="cat-chip">Systems</span>
+                                <span>Distributed Computing / WPF + WCF</span>
+                                <span class="dot-sep"></span>
+                                <span>2025</span>
                             </div>
-
-                            <p class="project-date">2025</p>
-                            <p class="project-owner">Distributed Computing / WPF + WCF</p>
-
                             <h3>Mortal Kombat X Online Gaming Lobby</h3>
-
                             <p>A distributed client-server gaming lobby built with C#, WPF and WCF, allowing players to log in, create or join rooms, chat, send private messages, share files and test duplex client communication.</p>
-
-                            <div class="project-tags">
-                                <span>C#</span>
-                                <span>.NET Framework</span>
-                                <span>WPF</span>
-                                <span>WCF</span>
-                                <span>Client-Server</span>
-                                <span>Multithreading</span>
-                                <span>File Sharing</span>
-                                <span>Duplex WCF</span>
-                            </div>
-
-                            <small>Click for details & screenshots</small>
+                            <div class="project-tags"><span>C#</span><span>.NET Framework</span><span>WPF</span><span>WCF</span><span>Client-Server</span><span>Multithreading</span><span>File Sharing</span><span>Duplex WCF</span></div>
                         </div>
-
-                        <span class="project-arrow">⌄</span>
+                        <div class="work-thumb wide">
+                            <img src="images/Projects/mkx-gaming-lobby/mkx-02-lobby-selection.png" alt="" loading="lazy">
+                        </div>
+                        <span class="project-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
                     </button>
-
                     <div class="project-details">
                         <div class="details-inner">
-                            <p class="detail-heading">Screenshots</p>
+<p class="detail-heading">Screenshots</p>
+<div class="project-gallery" data-project-gallery="">
+<figure class="screenshot-main app-screenshot-frame desktop-frame">
+<img alt="Mortal Kombat X lobby login screen" class="main-project-image" src="images/Projects/mkx-gaming-lobby/mkx-01-login-screen.png"/>
+<figcaption class="main-project-caption">Login screen where a player enters credentials before joining the gaming lobby.</figcaption>
+</figure>
+<div aria-label="Mortal Kombat X Online Gaming Lobby screenshot gallery" class="screenshot-strip image-strip">
+<button class="active" data-gallery-caption="Login screen where a player enters credentials before joining the gaming lobby." data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-01-login-screen.png" type="button">
+<img alt="Mortal Kombat X lobby login screen" src="images/Projects/mkx-gaming-lobby/mkx-01-login-screen.png"/>
+</button>
+<button data-gallery-caption="Lobby selection screen where players can join an existing room or create a new lobby room." data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-02-lobby-selection.png" type="button">
+<img alt="Mortal Kombat X lobby room selection screen" src="images/Projects/mkx-gaming-lobby/mkx-02-lobby-selection.png"/>
+</button>
+<button data-gallery-caption="Lobby room interface supports public chat, file sharing, player list and room controls." data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-03-room-chat-file-share.png" type="button">
+<img alt="Mortal Kombat X lobby room chat and file sharing screen" src="images/Projects/mkx-gaming-lobby/mkx-03-room-chat-file-share.png"/>
+</button>
+<button data-gallery-caption="Private chat opens in a separate window for direct messages between players." data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-04-private-chat-window.png" type="button">
+<img alt="Mortal Kombat X private chat window" src="images/Projects/mkx-gaming-lobby/mkx-04-private-chat-window.png"/>
+</button>
+<button data-gallery-caption="Validation prevents duplicate usernames from joining the system at the same time." data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-05-username-taken-error.png" type="button">
+<img alt="Mortal Kombat X username already taken error" src="images/Projects/mkx-gaming-lobby/mkx-05-username-taken-error.png"/>
+</button>
+<button data-gallery-caption="Room view showing active chat messages, direct messages and shared file entries." data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-06-message-file-sharing.png" type="button">
+<img alt="Mortal Kombat X chat and file sharing demonstration" src="images/Projects/mkx-gaming-lobby/mkx-06-message-file-sharing.png"/>
+</button>
+<button data-gallery-caption="Duplex client interface demonstrates the additional real-time client implementation." data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-07-duplex-client.png" type="button">
+<img alt="Mortal Kombat X duplex client window" src="images/Projects/mkx-gaming-lobby/mkx-07-duplex-client.png"/>
+</button>
+<button data-gallery-caption="Visual Studio solution structure showing client projects, WPF windows and shared library files." data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-08-solution-files-top.png" type="button">
+<img alt="Mortal Kombat X Visual Studio solution files top section" src="images/Projects/mkx-gaming-lobby/mkx-08-solution-files-top.png"/>
+</button>
+<button data-gallery-caption="Visual Studio solution structure showing contracts and server-side service files." data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-09-solution-files-server.png" type="button">
+<img alt="Mortal Kombat X Visual Studio server files" src="images/Projects/mkx-gaming-lobby/mkx-09-solution-files-server.png"/>
+</button>
+</div>
+</div>
+<div class="key-features-box">
+<p class="detail-heading">Feature Walkthrough</p>
+<ul>
+<li>Unique username login validation prevents duplicate active players.</li>
+<li>Players can create, join and leave lobby rooms.</li>
+<li>Room chat distributes messages to users in the same lobby.</li>
+<li>Private messages open in a separate chat window with conversation history.</li>
+<li>File sharing allows lobby users to share and open files.</li>
+<li>Background polling keeps room data updated without constant manual refresh.</li>
+<li>Duplex WCF client demonstrates server-pushed updates.</li>
+<li>Solution includes separate client, duplex client, contracts/library and server projects.</li>
+</ul>
+</div>
+<div class="source-row private-source-row">
+<span>Coursework preview only</span>
+<span>Source kept private; screenshots show the completed system walkthrough</span>
+</div>
 
-                            <div class="project-gallery" data-project-gallery>
-                                <figure class="screenshot-main app-screenshot-frame desktop-frame">
-                                    <img
-                                        class="main-project-image"
-                                        src="images/Projects/mkx-gaming-lobby/mkx-01-login-screen.png"
-                                        alt="Mortal Kombat X lobby login screen"
-                                    >
-                                    <figcaption class="main-project-caption">Login screen where a player enters credentials before joining the gaming lobby.</figcaption>
-                                </figure>
-
-                                <div class="screenshot-strip image-strip" aria-label="Mortal Kombat X Online Gaming Lobby screenshot gallery">
-                                    <button class="active" type="button" data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-01-login-screen.png" data-gallery-caption="Login screen where a player enters credentials before joining the gaming lobby.">
-                                        <img src="images/Projects/mkx-gaming-lobby/mkx-01-login-screen.png" alt="Mortal Kombat X lobby login screen">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-02-lobby-selection.png" data-gallery-caption="Lobby selection screen where players can join an existing room or create a new lobby room.">
-                                        <img src="images/Projects/mkx-gaming-lobby/mkx-02-lobby-selection.png" alt="Mortal Kombat X lobby room selection screen">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-03-room-chat-file-share.png" data-gallery-caption="Lobby room interface supports public chat, file sharing, player list and room controls.">
-                                        <img src="images/Projects/mkx-gaming-lobby/mkx-03-room-chat-file-share.png" alt="Mortal Kombat X lobby room chat and file sharing screen">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-04-private-chat-window.png" data-gallery-caption="Private chat opens in a separate window for direct messages between players.">
-                                        <img src="images/Projects/mkx-gaming-lobby/mkx-04-private-chat-window.png" alt="Mortal Kombat X private chat window">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-05-username-taken-error.png" data-gallery-caption="Validation prevents duplicate usernames from joining the system at the same time.">
-                                        <img src="images/Projects/mkx-gaming-lobby/mkx-05-username-taken-error.png" alt="Mortal Kombat X username already taken error">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-06-message-file-sharing.png" data-gallery-caption="Room view showing active chat messages, direct messages and shared file entries.">
-                                        <img src="images/Projects/mkx-gaming-lobby/mkx-06-message-file-sharing.png" alt="Mortal Kombat X chat and file sharing demonstration">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-07-duplex-client.png" data-gallery-caption="Duplex client interface demonstrates the additional real-time client implementation.">
-                                        <img src="images/Projects/mkx-gaming-lobby/mkx-07-duplex-client.png" alt="Mortal Kombat X duplex client window">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-08-solution-files-top.png" data-gallery-caption="Visual Studio solution structure showing client projects, WPF windows and shared library files.">
-                                        <img src="images/Projects/mkx-gaming-lobby/mkx-08-solution-files-top.png" alt="Mortal Kombat X Visual Studio solution files top section">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/mkx-gaming-lobby/mkx-09-solution-files-server.png" data-gallery-caption="Visual Studio solution structure showing contracts and server-side service files.">
-                                        <img src="images/Projects/mkx-gaming-lobby/mkx-09-solution-files-server.png" alt="Mortal Kombat X Visual Studio server files">
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="key-features-box">
-                                <p class="detail-heading">Feature Walkthrough</p>
-                                <ul>
-                                    <li>Unique username login validation prevents duplicate active players.</li>
-                                    <li>Players can create, join and leave lobby rooms.</li>
-                                    <li>Room chat distributes messages to users in the same lobby.</li>
-                                    <li>Private messages open in a separate chat window with conversation history.</li>
-                                    <li>File sharing allows lobby users to share and open files.</li>
-                                    <li>Background polling keeps room data updated without constant manual refresh.</li>
-                                    <li>Duplex WCF client demonstrates server-pushed updates.</li>
-                                    <li>Solution includes separate client, duplex client, contracts/library and server projects.</li>
-                                </ul>
-                            </div>
-
-                            <div class="source-row private-source-row">
-                                <span>Coursework preview only</span>
-                                <span>Source kept private; screenshots show the completed system walkthrough</span>
-                            </div>
                         </div>
                     </div>
                 </article>
-
-                <!-- Banking Web Application & API -->
-                <article class="showcase-card reveal" data-project-card>
-                    <button class="project-summary" type="button" aria-expanded="false">
-                        <div class="project-bg banking-bg"></div>
-                        <div class="project-overlay"></div>
-
-                        <div class="project-summary-content">
-                            <div class="project-labels">
-                                <span class="featured-label">Featured</span>
-                                <span class="shipped-label"><span></span> completed</span>
+                <article class="work-card reveal" data-project-card data-category="web">
+                    <button class="work-summary" type="button" aria-expanded="false">
+                        <span class="work-index">05</span>
+                        <div class="work-text">
+                            <div class="work-meta">
+                                <span class="cat-chip">Web</span>
+                                <span>ASP.NET Core / Banking Platform</span>
+                                <span class="dot-sep"></span>
+                                <span>2025</span>
                             </div>
-
-                            <p class="project-date">2025</p>
-                            <p class="project-owner">ASP.NET Core / Banking Platform</p>
-
                             <h3>Banking Web Application & API</h3>
-
                             <p>A two-layer banking system combining an ASP.NET Core bank data web service with a separate web application for user dashboards, admin dashboards, profile management, transaction history and money transfer.</p>
-
-                            <div class="project-tags">
-                                <span>ASP.NET Core</span>
-                                <span>C#</span>
-                                <span>MVC</span>
-                                <span>SQLite</span>
-                                <span>REST API</span>
-                                <span>Entity Framework</span>
-                                <span>JavaScript</span>
-                                <span>Admin Dashboard</span>
-                            </div>
-
-                            <small>Click for details & screenshots</small>
+                            <div class="project-tags"><span>ASP.NET Core</span><span>C#</span><span>MVC</span><span>SQLite</span><span>REST API</span><span>Entity Framework</span><span>JavaScript</span><span>Admin Dashboard</span></div>
                         </div>
-
-                        <span class="project-arrow">⌄</span>
+                        <div class="work-thumb wide">
+                            <img src="images/Projects/banking-web-app-api/bank-08-admin-dashboard.png" alt="" loading="lazy">
+                        </div>
+                        <span class="project-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
                     </button>
-
                     <div class="project-details">
                         <div class="details-inner">
-                            <p class="detail-heading">Screenshots</p>
+<p class="detail-heading">Screenshots</p>
+<div class="project-gallery" data-project-gallery="">
+<figure class="screenshot-main app-screenshot-frame desktop-frame">
+<img alt="Bank Data Service home page" class="main-project-image" src="images/Projects/banking-web-app-api/bank-01-service-home.png"/>
+<figcaption class="main-project-caption">Bank data service home page running locally as the web service layer.</figcaption>
+</figure>
+<div aria-label="Banking Web Application &amp; API screenshot gallery" class="screenshot-strip image-strip">
+<button class="active" data-gallery-caption="Bank data service home page running locally as the web service layer." data-gallery-image="images/Projects/banking-web-app-api/bank-01-service-home.png" type="button">
+<img alt="Bank Data Service home page" src="images/Projects/banking-web-app-api/bank-01-service-home.png"/>
+</button>
+<button data-gallery-caption="Default privacy route confirms the service web app navigation and route handling." data-gallery-image="images/Projects/banking-web-app-api/bank-02-service-privacy.png" type="button">
+<img alt="Bank Data Service privacy page" src="images/Projects/banking-web-app-api/bank-02-service-privacy.png"/>
+</button>
+<button data-gallery-caption="Visual Studio solution structure showing controllers, models, migrations, database files and program setup for the service." data-gallery-image="images/Projects/banking-web-app-api/bank-03-service-files.png" type="button">
+<img alt="Bank Data Service Visual Studio file structure" src="images/Projects/banking-web-app-api/bank-03-service-files.png"/>
+</button>
+<button data-gallery-caption="User login flow validates credentials and confirms successful login." data-gallery-image="images/Projects/banking-web-app-api/bank-04-user-login.png" type="button">
+<img alt="Banking web application user login success" src="images/Projects/banking-web-app-api/bank-04-user-login.png"/>
+</button>
+<button data-gallery-caption="User dashboard allows personal profile details to be updated successfully." data-gallery-image="images/Projects/banking-web-app-api/bank-05-user-profile-update.png" type="button">
+<img alt="Banking web application user profile update" src="images/Projects/banking-web-app-api/bank-05-user-profile-update.png"/>
+</button>
+<button data-gallery-caption="User account dashboard shows balance, transaction history and money transfer form." data-gallery-image="images/Projects/banking-web-app-api/bank-06-money-transfer.png" type="button">
+<img alt="Banking web application money transfer screen" src="images/Projects/banking-web-app-api/bank-06-money-transfer.png"/>
+</button>
+<button data-gallery-caption="Admin login flow provides separate access for administrative users." data-gallery-image="images/Projects/banking-web-app-api/bank-07-admin-login.png" type="button">
+<img alt="Banking web application admin login" src="images/Projects/banking-web-app-api/bank-07-admin-login.png"/>
+</button>
+<button data-gallery-caption="Admin dashboard shows admin profile information and update options." data-gallery-image="images/Projects/banking-web-app-api/bank-08-admin-dashboard.png" type="button">
+<img alt="Banking web application admin dashboard" src="images/Projects/banking-web-app-api/bank-08-admin-dashboard.png"/>
+</button>
+<button data-gallery-caption="Validation catches duplicate profile creation attempts and shows an error message." data-gallery-image="images/Projects/banking-web-app-api/bank-09-create-user-validation.png" type="button">
+<img alt="Banking web application create user validation" src="images/Projects/banking-web-app-api/bank-09-create-user-validation.png"/>
+</button>
+<button data-gallery-caption="Admin user management lists user accounts with edit, deactivate and reset password actions." data-gallery-image="images/Projects/banking-web-app-api/bank-10-user-management.png" type="button">
+<img alt="Banking web application user management table" src="images/Projects/banking-web-app-api/bank-10-user-management.png"/>
+</button>
+<button data-gallery-caption="Invalid credentials are detected when a non-admin or wrong account attempts admin login." data-gallery-image="images/Projects/banking-web-app-api/bank-11-invalid-admin-login.png" type="button">
+<img alt="Banking web application invalid admin login" src="images/Projects/banking-web-app-api/bank-11-invalid-admin-login.png"/>
+</button>
+<button data-gallery-caption="Visual Studio structure for the presentation web app showing controllers, JavaScript, CSS, views and models." data-gallery-image="images/Projects/banking-web-app-api/bank-12-web-app-files.png" type="button">
+<img alt="Banking web application file structure" src="images/Projects/banking-web-app-api/bank-12-web-app-files.png"/>
+</button>
+</div>
+</div>
+<div class="key-features-box">
+<p class="detail-heading">Feature Walkthrough</p>
+<ul>
+<li>Bank data web service manages accounts, transactions and user profiles.</li>
+<li>SQLite database stores banking data with seeded test records.</li>
+<li>User dashboard supports login, profile updates and account summary viewing.</li>
+<li>Transaction history can be viewed and filtered.</li>
+<li>Money transfer form supports deposit/withdrawal style operations between accounts.</li>
+<li>Admin dashboard supports profile management and system administration.</li>
+<li>Admin user management can search users and perform edit, deactivate and password reset actions.</li>
+<li>Validation and error messages handle duplicate profiles and invalid login attempts.</li>
+</ul>
+</div>
+<div class="source-row private-source-row">
+<span>Coursework preview only</span>
+<span>Part A and Part B source will be handled separately later</span>
+</div>
 
-                            <div class="project-gallery" data-project-gallery>
-                                <figure class="screenshot-main app-screenshot-frame desktop-frame">
-                                    <img
-                                        class="main-project-image"
-                                        src="images/Projects/banking-web-app-api/bank-01-service-home.png"
-                                        alt="Bank Data Service home page"
-                                    >
-                                    <figcaption class="main-project-caption">Bank data service home page running locally as the web service layer.</figcaption>
-                                </figure>
-
-                                <div class="screenshot-strip image-strip" aria-label="Banking Web Application & API screenshot gallery">
-                                    <button class="active" type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-01-service-home.png" data-gallery-caption="Bank data service home page running locally as the web service layer.">
-                                        <img src="images/Projects/banking-web-app-api/bank-01-service-home.png" alt="Bank Data Service home page">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-02-service-privacy.png" data-gallery-caption="Default privacy route confirms the service web app navigation and route handling.">
-                                        <img src="images/Projects/banking-web-app-api/bank-02-service-privacy.png" alt="Bank Data Service privacy page">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-03-service-files.png" data-gallery-caption="Visual Studio solution structure showing controllers, models, migrations, database files and program setup for the service.">
-                                        <img src="images/Projects/banking-web-app-api/bank-03-service-files.png" alt="Bank Data Service Visual Studio file structure">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-04-user-login.png" data-gallery-caption="User login flow validates credentials and confirms successful login.">
-                                        <img src="images/Projects/banking-web-app-api/bank-04-user-login.png" alt="Banking web application user login success">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-05-user-profile-update.png" data-gallery-caption="User dashboard allows personal profile details to be updated successfully.">
-                                        <img src="images/Projects/banking-web-app-api/bank-05-user-profile-update.png" alt="Banking web application user profile update">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-06-money-transfer.png" data-gallery-caption="User account dashboard shows balance, transaction history and money transfer form.">
-                                        <img src="images/Projects/banking-web-app-api/bank-06-money-transfer.png" alt="Banking web application money transfer screen">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-07-admin-login.png" data-gallery-caption="Admin login flow provides separate access for administrative users.">
-                                        <img src="images/Projects/banking-web-app-api/bank-07-admin-login.png" alt="Banking web application admin login">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-08-admin-dashboard.png" data-gallery-caption="Admin dashboard shows admin profile information and update options.">
-                                        <img src="images/Projects/banking-web-app-api/bank-08-admin-dashboard.png" alt="Banking web application admin dashboard">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-09-create-user-validation.png" data-gallery-caption="Validation catches duplicate profile creation attempts and shows an error message.">
-                                        <img src="images/Projects/banking-web-app-api/bank-09-create-user-validation.png" alt="Banking web application create user validation">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-10-user-management.png" data-gallery-caption="Admin user management lists user accounts with edit, deactivate and reset password actions.">
-                                        <img src="images/Projects/banking-web-app-api/bank-10-user-management.png" alt="Banking web application user management table">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-11-invalid-admin-login.png" data-gallery-caption="Invalid credentials are detected when a non-admin or wrong account attempts admin login.">
-                                        <img src="images/Projects/banking-web-app-api/bank-11-invalid-admin-login.png" alt="Banking web application invalid admin login">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/banking-web-app-api/bank-12-web-app-files.png" data-gallery-caption="Visual Studio structure for the presentation web app showing controllers, JavaScript, CSS, views and models.">
-                                        <img src="images/Projects/banking-web-app-api/bank-12-web-app-files.png" alt="Banking web application file structure">
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="key-features-box">
-                                <p class="detail-heading">Feature Walkthrough</p>
-                                <ul>
-                                    <li>Bank data web service manages accounts, transactions and user profiles.</li>
-                                    <li>SQLite database stores banking data with seeded test records.</li>
-                                    <li>User dashboard supports login, profile updates and account summary viewing.</li>
-                                    <li>Transaction history can be viewed and filtered.</li>
-                                    <li>Money transfer form supports deposit/withdrawal style operations between accounts.</li>
-                                    <li>Admin dashboard supports profile management and system administration.</li>
-                                    <li>Admin user management can search users and perform edit, deactivate and password reset actions.</li>
-                                    <li>Validation and error messages handle duplicate profiles and invalid login attempts.</li>
-                                </ul>
-                            </div>
-
-                            <div class="source-row private-source-row">
-                                <span>Coursework preview only</span>
-                                <span>Part A and Part B source will be handled separately later</span>
-                            </div>
                         </div>
                     </div>
                 </article>
-
-                <!-- PeerHub – Peer-to-Peer Task Sharing System -->
-                <article class="showcase-card reveal" data-project-card>
-                    <button class="project-summary" type="button" aria-expanded="false">
-                        <div class="project-bg peerhub-bg"></div>
-                        <div class="project-overlay"></div>
-
-                        <div class="project-summary-content">
-                            <div class="project-labels">
-                                <span class="featured-label">Featured</span>
-                                <span class="shipped-label"><span></span> completed</span>
+                <article class="work-card reveal" data-project-card data-category="systems">
+                    <button class="work-summary" type="button" aria-expanded="false">
+                        <span class="work-index">06</span>
+                        <div class="work-text">
+                            <div class="work-meta">
+                                <span class="cat-chip">Systems</span>
+                                <span>Distributed Computing / P2P System</span>
+                                <span class="dot-sep"></span>
+                                <span>2025</span>
                             </div>
-
-                            <p class="project-date">2025</p>
-                            <p class="project-owner">Distributed Computing / P2P System</p>
-
                             <h3>PeerHub – Peer-to-Peer Task Sharing System</h3>
-
                             <p>A hybrid distributed computing system where peer clients register with a web service, discover other clients, submit Python-based jobs, execute tasks through a worker client and report peer/job status to a web dashboard.</p>
-
-                            <div class="project-tags">
-                                <span>ASP.NET Core</span>
-                                <span>C#</span>
-                                <span>.NET Remoting</span>
-                                <span>IronPython</span>
-                                <span>REST API</span>
-                                <span>SQLite</span>
-                                <span>Peer-to-Peer</span>
-                                <span>Background Tasks</span>
-                            </div>
-
-                            <small>Click for details & screenshots</small>
+                            <div class="project-tags"><span>ASP.NET Core</span><span>C#</span><span>.NET Remoting</span><span>IronPython</span><span>REST API</span><span>SQLite</span><span>Peer-to-Peer</span><span>Background Tasks</span></div>
                         </div>
-
-                        <span class="project-arrow">⌄</span>
+                        <div class="work-thumb wide">
+                            <img src="images/Projects/peerhub-p2p-task-sharing/peerhub-02-dashboard-multiple-peers.png" alt="" loading="lazy">
+                        </div>
+                        <span class="project-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
                     </button>
-
                     <div class="project-details">
                         <div class="details-inner">
-                            <p class="detail-heading">Screenshots</p>
+<p class="detail-heading">Screenshots</p>
+<div class="project-gallery" data-project-gallery="">
+<figure class="screenshot-main app-screenshot-frame desktop-frame">
+<img alt="PeerHub dashboard showing one registered peer" class="main-project-image" src="images/Projects/peerhub-p2p-task-sharing/peerhub-01-dashboard-single-peer.png"/>
+<figcaption class="main-project-caption">Peer status board showing a registered peer with address, port, completed job count and last seen time.</figcaption>
+</figure>
+<div aria-label="PeerHub – Peer-to-Peer Task Sharing System screenshot gallery" class="screenshot-strip image-strip">
+<button class="active" data-gallery-caption="Peer status board showing a registered peer with address, port, completed job count and last seen time." data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-01-dashboard-single-peer.png" type="button">
+<img alt="PeerHub dashboard showing one registered peer" src="images/Projects/peerhub-p2p-task-sharing/peerhub-01-dashboard-single-peer.png"/>
+</button>
+<button data-gallery-caption="Dashboard after adding test peers, showing multiple registered peer nodes." data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-02-dashboard-multiple-peers.png" type="button">
+<img alt="PeerHub dashboard showing multiple peers" src="images/Projects/peerhub-p2p-task-sharing/peerhub-02-dashboard-multiple-peers.png"/>
+</button>
+<button data-gallery-caption="Server-side Visual Studio structure showing controllers, data context, models, services and views." data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-03-server-files-top.png" type="button">
+<img alt="PeerHub server Visual Studio project structure top" src="images/Projects/peerhub-p2p-task-sharing/peerhub-03-server-files-top.png"/>
+</button>
+<button data-gallery-caption="Additional server-side structure showing shared views, app settings and program file." data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-04-server-files-bottom.png" type="button">
+<img alt="PeerHub server Visual Studio project structure bottom" src="images/Projects/peerhub-p2p-task-sharing/peerhub-04-server-files-bottom.png"/>
+</button>
+<button data-gallery-caption="Peer worker client tests connectivity and confirms the server is reachable." data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-05-worker-connectivity.png" type="button">
+<img alt="PeerWorker client server connectivity test" src="images/Projects/peerhub-p2p-task-sharing/peerhub-05-worker-connectivity.png"/>
+</button>
+<button data-gallery-caption="Worker client submits a Python job to its mailbox and logs the queued job result." data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-06-job-submitted.png" type="button">
+<img alt="PeerWorker client job submission" src="images/Projects/peerhub-p2p-task-sharing/peerhub-06-job-submitted.png"/>
+</button>
+<button data-gallery-caption="Dashboard refresh shows connected peers and updated last-seen status after worker activity." data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-07-dashboard-updated-peers.png" type="button">
+<img alt="PeerHub dashboard with updated peer list" src="images/Projects/peerhub-p2p-task-sharing/peerhub-07-dashboard-updated-peers.png"/>
+</button>
+<button data-gallery-caption="Worker client file structure showing API, remoting mailbox, mini job executors and utility classes." data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-08-worker-client-files.png" type="button">
+<img alt="PeerWorker client Visual Studio file structure" src="images/Projects/peerhub-p2p-task-sharing/peerhub-08-worker-client-files.png"/>
+</button>
+</div>
+</div>
+<div class="key-features-box">
+<p class="detail-heading">Feature Walkthrough</p>
+<ul>
+<li>ASP.NET Core server registers peer address, port and status information.</li>
+<li>Peer status board displays connected nodes, completed job counts and last-seen timestamps.</li>
+<li>Desktop worker client tests server connectivity and registers as a peer.</li>
+<li>Worker client submits Python jobs to its mailbox.</li>
+<li>IronPython support allows Python job execution inside the .NET worker client.</li>
+<li>Peer data is refreshed through heartbeat/status updates.</li>
+<li>Server and worker client use distributed communication concepts from the assignment.</li>
+<li>Project is prepared for separate GitHub handling later.</li>
+</ul>
+</div>
+<div class="source-row private-source-row">
+<span>GitHub links pending</span>
+<span>Server dashboard and worker client previews shown through screenshots</span>
+</div>
 
-                            <div class="project-gallery" data-project-gallery>
-                                <figure class="screenshot-main app-screenshot-frame desktop-frame">
-                                    <img
-                                        class="main-project-image"
-                                        src="images/Projects/peerhub-p2p-task-sharing/peerhub-01-dashboard-single-peer.png"
-                                        alt="PeerHub dashboard showing one registered peer"
-                                    >
-                                    <figcaption class="main-project-caption">Peer status board showing a registered peer with address, port, completed job count and last seen time.</figcaption>
-                                </figure>
-
-                                <div class="screenshot-strip image-strip" aria-label="PeerHub – Peer-to-Peer Task Sharing System screenshot gallery">
-                                    <button class="active" type="button" data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-01-dashboard-single-peer.png" data-gallery-caption="Peer status board showing a registered peer with address, port, completed job count and last seen time.">
-                                        <img src="images/Projects/peerhub-p2p-task-sharing/peerhub-01-dashboard-single-peer.png" alt="PeerHub dashboard showing one registered peer">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-02-dashboard-multiple-peers.png" data-gallery-caption="Dashboard after adding test peers, showing multiple registered peer nodes.">
-                                        <img src="images/Projects/peerhub-p2p-task-sharing/peerhub-02-dashboard-multiple-peers.png" alt="PeerHub dashboard showing multiple peers">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-03-server-files-top.png" data-gallery-caption="Server-side Visual Studio structure showing controllers, data context, models, services and views.">
-                                        <img src="images/Projects/peerhub-p2p-task-sharing/peerhub-03-server-files-top.png" alt="PeerHub server Visual Studio project structure top">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-04-server-files-bottom.png" data-gallery-caption="Additional server-side structure showing shared views, app settings and program file.">
-                                        <img src="images/Projects/peerhub-p2p-task-sharing/peerhub-04-server-files-bottom.png" alt="PeerHub server Visual Studio project structure bottom">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-05-worker-connectivity.png" data-gallery-caption="Peer worker client tests connectivity and confirms the server is reachable.">
-                                        <img src="images/Projects/peerhub-p2p-task-sharing/peerhub-05-worker-connectivity.png" alt="PeerWorker client server connectivity test">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-06-job-submitted.png" data-gallery-caption="Worker client submits a Python job to its mailbox and logs the queued job result.">
-                                        <img src="images/Projects/peerhub-p2p-task-sharing/peerhub-06-job-submitted.png" alt="PeerWorker client job submission">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-07-dashboard-updated-peers.png" data-gallery-caption="Dashboard refresh shows connected peers and updated last-seen status after worker activity.">
-                                        <img src="images/Projects/peerhub-p2p-task-sharing/peerhub-07-dashboard-updated-peers.png" alt="PeerHub dashboard with updated peer list">
-                                    </button>
-                                    <button type="button" data-gallery-image="images/Projects/peerhub-p2p-task-sharing/peerhub-08-worker-client-files.png" data-gallery-caption="Worker client file structure showing API, remoting mailbox, mini job executors and utility classes.">
-                                        <img src="images/Projects/peerhub-p2p-task-sharing/peerhub-08-worker-client-files.png" alt="PeerWorker client Visual Studio file structure">
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="key-features-box">
-                                <p class="detail-heading">Feature Walkthrough</p>
-                                <ul>
-                                    <li>ASP.NET Core server registers peer address, port and status information.</li>
-                                    <li>Peer status board displays connected nodes, completed job counts and last-seen timestamps.</li>
-                                    <li>Desktop worker client tests server connectivity and registers as a peer.</li>
-                                    <li>Worker client submits Python jobs to its mailbox.</li>
-                                    <li>IronPython support allows Python job execution inside the .NET worker client.</li>
-                                    <li>Peer data is refreshed through heartbeat/status updates.</li>
-                                    <li>Server and worker client use distributed communication concepts from the assignment.</li>
-                                    <li>Project is prepared for separate GitHub handling later.</li>
-                                </ul>
-                            </div>
-
-                            <div class="source-row private-source-row">
-                                <span>GitHub links pending</span>
-                                <span>Server dashboard and worker client previews shown through screenshots</span>
-                            </div>
                         </div>
                     </div>
                 </article>
+            </div>
+        </section>
 
-                <!-- More Projects Coming Soon -->
-                <article class="showcase-card simple-card reveal">
-                    <div class="simple-project-content">
-                        <span class="shipped-label"><span></span> in progress</span>
-                        <p>Additional university, personal and software projects will be added as I continue updating this portfolio.</p>
-                        <h3>More Projects Coming Soon</h3>
-                        <div class="project-tags">
-                            <span>Portfolio Website</span>
-                            <span>Capstone</span>
-                            <span>Cloud Computing</span>
-                            <span>University Projects</span>
-                        </div>
+
+        <!-- UI/UX Design -->
+        <section class="section section-shell" id="design">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow reveal">UI/UX design</p>
+                    <h2 class="section-title reveal">Interfaces I've <em class="serif-accent">designed</em></h2>
+                    <p class="section-subtitle reveal">Concept designs for mobile apps and websites. Click a project to view the screens.</p>
+                </div>
+            </div>
+
+            <div class="design-grid" data-stagger>
+                <button class="design-card design-wide reveal" type="button" data-design-gallery="[{&quot;src&quot;: &quot;images/Projects/uiux-finora/finora-01-01_cover.webp&quot;, &quot;caption&quot;: &quot;Cover&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-finora/finora-02-02_onboarding_home.webp&quot;, &quot;caption&quot;: &quot;Onboarding, login and home&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-finora/finora-03-03_cards_transfer.webp&quot;, &quot;caption&quot;: &quot;Cards, transactions and transfer&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-finora/finora-04-04_insights.webp&quot;, &quot;caption&quot;: &quot;Insights, details and notifications&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-finora/finora-05-05_design_system.webp&quot;, &quot;caption&quot;: &quot;Design system: colours, type and components&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-finora/finora-06-06_all_screens.webp&quot;, &quot;caption&quot;: &quot;All 10 screens&quot;}]" data-design-title="Finora">
+                    <span class="design-img"><img src="images/Projects/uiux-finora/finora-01-01_cover.webp" alt="Finora fintech app design cover"></span>
+                    <span class="design-info">
+                        <span class="work-meta"><span class="cat-chip">Mobile app</span><span>iOS · 10 screens</span></span>
+                        <strong>Finora — Fintech &amp; digital banking app</strong>
+                        <span class="design-desc">Money management app with balances, cards, transfers and spending insights, plus a small design system.</span>
+                        <span class="design-open">View screens <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+                    </span>
+                </button>
+
+                <button class="design-card reveal" type="button" data-design-gallery="[{&quot;src&quot;: &quot;images/Projects/uiux-nexora/nexora-01-01_hero.webp&quot;, &quot;caption&quot;: &quot;Homepage hero&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-nexora/nexora-02-04_product_showcase.webp&quot;, &quot;caption&quot;: &quot;Product showcase&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-nexora/nexora-03-05_feature_highlights.webp&quot;, &quot;caption&quot;: &quot;Feature highlights&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-nexora/nexora-04-01_hero_dashboard.webp&quot;, &quot;caption&quot;: &quot;Platform page with dashboard&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-nexora/nexora-05-01_hero_pricing_cards.webp&quot;, &quot;caption&quot;: &quot;Pricing page&quot;}]" data-design-title="Nexora AI">
+                    <span class="design-img"><img src="images/Projects/uiux-nexora/nexora-01-01_hero.webp" alt="Nexora AI website design"></span>
+                    <span class="design-info">
+                        <span class="work-meta"><span class="cat-chip">Website</span><span>3 pages</span></span>
+                        <strong>Nexora AI — SaaS website</strong>
+                        <span class="design-desc">Dark, product-led website for an AI business platform: home, platform and pricing pages.</span>
+                        <span class="design-open">View screens <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+                    </span>
+                </button>
+
+                <button class="design-card reveal" type="button" data-design-gallery="[{&quot;src&quot;: &quot;images/Projects/uiux-velora/velora-01-01_hero.webp&quot;, &quot;caption&quot;: &quot;Homepage hero&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-velora/velora-02-02_collections.webp&quot;, &quot;caption&quot;: &quot;Shop by category&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-velora/velora-03-03_filters_product_grid.webp&quot;, &quot;caption&quot;: &quot;Shop page with filters&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-velora/velora-04-01_product_details.webp&quot;, &quot;caption&quot;: &quot;Product details&quot;}, {&quot;src&quot;: &quot;images/Projects/uiux-velora/velora-05-04_cart_drawer.webp&quot;, &quot;caption&quot;: &quot;Cart drawer&quot;}]" data-design-title="Velora">
+                    <span class="design-img"><img src="images/Projects/uiux-velora/velora-01-01_hero.webp" alt="Velora e-commerce website design"></span>
+                    <span class="design-info">
+                        <span class="work-meta"><span class="cat-chip">E-commerce</span><span>4 views</span></span>
+                        <strong>Velora — Luxury fashion store</strong>
+                        <span class="design-desc">Editorial e-commerce design: homepage, shop with filters, product details and cart drawer.</span>
+                        <span class="design-open">View screens <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section section-shell" id="education">
+            <p class="eyebrow reveal">Education &amp; leadership</p>
+            <h2 class="section-title reveal">My <em class="serif-accent">background</em></h2>
+
+            <div class="timeline" data-stagger>
+                <article class="timeline-item reveal">
+                    <span class="timeline-date">2023 — 2026</span>
+                    <div class="timeline-body">
+                        <span class="timeline-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span>
+                        <h3>Bachelor of Computing, Software Engineering</h3>
+                        <p class="timeline-place">Curtin University, Colombo</p>
+                        <ul>
+                            <li>Dean's List, Semester 2 2025 (average of 84).</li>
+                            <li>Coursework in Android development, data structures and algorithms, UNIX systems programming, cloud computing, software architecture, databases and requirements engineering.</li>
+                            <li>Capstone project as Integration &amp; QA Lead.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="timeline-item reveal">
+                    <span class="timeline-date">2009 — 2023</span>
+                    <div class="timeline-body">
+                        <span class="timeline-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-1.5Z"></path><path d="M8 7h7M8 11h7M8 15h5"></path></svg></span>
+                        <h3>School and Advanced Level studies</h3>
+                        <p class="timeline-place">Lyceum International School, Nugegoda</p>
+                        <ul>
+                            <li>Completed school and Advanced Level studies before moving into Software Engineering.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="timeline-item reveal">
+                    <span class="timeline-date">Leadership</span>
+                    <div class="timeline-body">
+                        <span class="timeline-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"></path><path d="M5 4H3v3a3 3 0 0 0 3 3h1M19 4h2v3a3 3 0 0 1-3 3h-1"></path></svg></span>
+                        <h3>Badminton Captain</h3>
+                        <p class="timeline-place">Curtin Colombo</p>
+                        <ul>
+                            <li>Led the university badminton team. The same discipline and teamwork carries into group software projects.</li>
+                        </ul>
                     </div>
                 </article>
             </div>
@@ -945,47 +893,43 @@
 
         <!-- GitHub -->
         <section class="section section-shell" id="github">
-            <p class="eyebrow reveal">Open source activity</p>
-            <h2 class="section-title reveal">GitHub Projects</h2>
-            <p class="section-subtitle reveal">Public repositories are linked where available. Some assessed university and group coursework is kept private and shown through screenshots only.</p>
+            <p class="eyebrow reveal">Open source</p>
+            <h2 class="section-title reveal">On <em class="serif-accent">GitHub</em></h2>
+            <p class="section-subtitle reveal">Public repositories are linked below. Some assessed university and group work is private and shown through screenshots only.</p>
 
             <div class="github-layout">
-                <article class="github-card reveal">
-                    <div class="github-graph" aria-hidden="true">
-                        <div class="month-labels">
-                            <span>Jan</span>
-                            <span>Feb</span>
-                            <span>Mar</span>
-                            <span>Apr</span>
-                            <span>May</span>
-                            <span>Jun</span>
-                            <span>Jul</span>
-                        </div>
-                        <div class="contribution-grid">
-                            <span></span><span></span><span class="active"></span><span></span><span class="mid"></span><span></span><span></span><span class="active"></span><span class="mid"></span><span></span><span></span><span class="active"></span><span></span><span></span><span class="mid"></span><span class="active"></span><span></span><span></span><span></span><span class="mid"></span><span></span><span class="active"></span><span></span><span></span><span class="mid"></span><span></span><span class="active"></span><span></span><span></span><span></span><span class="mid"></span><span class="active"></span><span></span><span></span><span class="active"></span><span></span><span></span><span class="mid"></span><span></span><span></span><span class="active"></span><span></span>
-                        </div>
+                <article class="contrib-card reveal" aria-hidden="true">
+                    <div class="contrib-head">
+                        <span>Contribution activity</span>
+                        <span class="contrib-legend">less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> more</span>
                     </div>
-
-                    <div class="repo-pills">
-                        <a href="https://github.com/VethumPerera/tourist-attractions-android" target="_blank" rel="noopener noreferrer">Tourist Attractions</a>
-                        <a href="https://github.com/VethumPerera/pocket-library-android" target="_blank" rel="noopener noreferrer">PocketLibrary</a>
-                        <span>Coursework previews kept private</span>
-                    </div>
+                    <div class="month-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+                    <div class="contribution-grid"><span></span><span></span><span class="l1"></span><span></span><span class="l1"></span><span></span><span></span><span class="l1"></span><span></span><span></span><span></span><span></span><span></span><span class="l2"></span><span></span><span></span><span class="l1"></span><span class="l4"></span><span class="l1"></span><span></span><span class="l4"></span><span></span><span class="l3"></span><span></span><span></span><span></span><span></span><span class="l2"></span><span></span><span class="l1"></span><span class="l1"></span><span></span><span class="l1"></span><span></span><span></span><span></span><span class="l1"></span><span></span><span></span><span class="l1"></span><span></span><span></span><span class="l2"></span><span class="l1"></span><span></span><span class="l1"></span><span class="l1"></span><span class="l3"></span><span class="l2"></span><span></span><span class="l4"></span><span></span><span></span><span class="l2"></span><span></span><span></span><span></span><span class="l1"></span><span class="l2"></span><span class="l1"></span><span class="l3"></span><span></span><span class="l1"></span><span class="l1"></span><span class="l1"></span><span></span><span class="l2"></span><span class="l4"></span><span></span><span class="l1"></span><span></span><span class="l2"></span><span class="l1"></span><span class="l4"></span><span class="l2"></span><span></span><span></span><span class="l1"></span><span></span><span></span><span></span><span></span><span></span><span class="l2"></span><span></span><span></span><span></span><span class="l3"></span><span></span><span></span><span class="l1"></span><span class="l3"></span><span class="l2"></span><span class="l3"></span><span></span><span></span><span></span><span class="l3"></span><span class="l4"></span><span></span><span></span><span></span><span></span><span></span><span class="l1"></span><span></span><span></span><span></span><span></span><span class="l1"></span><span class="l4"></span><span class="l1"></span><span class="l1"></span><span class="l1"></span><span class="l1"></span><span></span><span class="l3"></span><span class="l2"></span><span class="l3"></span><span class="l2"></span><span></span><span></span><span></span><span class="l1"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="l3"></span><span class="l1"></span><span></span><span></span><span></span><span></span><span></span><span class="l2"></span><span class="l4"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="l2"></span><span></span><span></span><span class="l4"></span><span class="l1"></span><span></span><span class="l1"></span><span></span><span class="l1"></span><span class="l4"></span><span class="l3"></span><span class="l1"></span><span></span><span></span><span></span><span class="l2"></span><span class="l1"></span><span class="l2"></span><span></span><span></span><span class="l2"></span><span class="l4"></span><span class="l3"></span><span class="l2"></span><span class="l2"></span><span class="l2"></span><span></span><span class="l1"></span><span></span><span></span><span></span><span></span><span></span><span class="l1"></span><span class="l4"></span><span></span><span class="l3"></span><span class="l4"></span><span class="l4"></span><span></span><span></span><span></span><span></span><span></span><span class="l1"></span><span class="l3"></span><span class="l2"></span><span></span><span class="l1"></span><span class="l2"></span><span></span><span class="l1"></span><span class="l3"></span><span class="l2"></span><span class="l2"></span><span></span><span></span><span class="l2"></span><span></span><span class="l2"></span><span class="l4"></span><span></span><span></span><span class="l4"></span><span class="l2"></span><span></span><span></span><span></span><span class="l3"></span><span class="l2"></span><span></span><span class="l2"></span><span class="l4"></span><span class="l1"></span><span></span><span class="l1"></span><span></span><span></span><span class="l4"></span><span class="l1"></span><span class="l1"></span><span class="l3"></span><span></span><span class="l3"></span><span class="l2"></span><span></span><span></span><span></span><span></span><span class="l1"></span><span></span><span></span><span></span><span class="l3"></span><span></span><span></span><span class="l1"></span><span class="l3"></span><span></span><span class="l3"></span><span class="l1"></span><span class="l1"></span><span class="l1"></span><span></span><span></span><span></span><span></span><span class="l2"></span><span></span><span></span><span class="l2"></span><span class="l1"></span><span></span><span class="l1"></span><span class="l1"></span><span class="l2"></span><span></span><span class="l1"></span><span></span><span></span><span class="l2"></span><span class="l1"></span><span class="l1"></span><span class="l2"></span><span class="l3"></span><span></span><span class="l1"></span><span class="l1"></span><span class="l1"></span><span class="l1"></span><span></span><span class="l1"></span><span></span><span class="l4"></span><span class="l1"></span><span class="l3"></span><span class="l4"></span><span></span><span class="l1"></span><span class="l4"></span><span class="l2"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="l1"></span><span class="l2"></span><span class="l3"></span><span></span><span class="l2"></span><span class="l1"></span><span></span><span class="l3"></span><span class="l4"></span><span></span><span class="l4"></span><span></span><span></span><span class="l4"></span><span class="l2"></span><span></span><span></span><span class="l1"></span><span></span><span></span><span></span><span class="l2"></span><span></span><span class="l1"></span><span></span><span></span><span></span><span class="l1"></span><span class="l1"></span><span></span><span class="l4"></span><span class="l2"></span><span class="l4"></span><span></span><span></span><span></span><span class="l2"></span><span></span><span></span><span></span><span class="l3"></span><span class="l2"></span><span></span><span></span><span class="l3"></span><span class="l1"></span><span class="l2"></span><span></span><span></span><span class="l1"></span><span></span><span></span><span class="l3"></span><span class="l1"></span><span class="l2"></span><span></span><span class="l3"></span><span></span><span class="l3"></span><span></span><span></span><span class="l1"></span><span class="l3"></span><span></span><span></span><span class="l1"></span><span></span></div>
                 </article>
+                <div class="repo-grid" data-stagger>
+                    <a class="repo-card reveal" href="https://github.com/VethumPerera/tourist-attractions-android" target="_blank" rel="noopener noreferrer">
+                        <span class="repo-top">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-1.5Z"></path><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19"></path></svg>
+                            tourist-attractions-android
+                        </span>
+                        <span class="repo-desc">Android app for exploring tourist destinations in Sri Lanka.</span>
+                        <span class="repo-lang"><i></i>Kotlin</span>
+                    </a>
+                    <a class="repo-card reveal" href="https://github.com/VethumPerera/pocket-library-android" target="_blank" rel="noopener noreferrer">
+                        <span class="repo-top">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-1.5Z"></path><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19"></path></svg>
+                            pocket-library-android
+                        </span>
+                        <span class="repo-desc">Offline-first personal library app with Room and Firebase sync.</span>
+                        <span class="repo-lang"><i></i>Kotlin</span>
+                    </a>
+                </div>
 
-                <aside class="github-side reveal">
-                    <div>
-                        <p>Organizations</p>
-                        <span>@VethumPerera</span>
-                    </div>
-
-                    <div>
-                        <p>Current Focus</p>
-                        <span>Software Engineering Projects</span>
-                    </div>
-
-                    <a href="https://github.com/VethumPerera" target="_blank" rel="noopener noreferrer">View full profile on GitHub ↗</a>
-                </aside>
+                <a class="github-cta reveal" href="https://github.com/VethumPerera" target="_blank" rel="noopener noreferrer">
+                    <span>@VethumPerera</span>
+                    <strong>View full GitHub profile</strong>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+                </a>
             </div>
         </section>
 
@@ -994,34 +938,47 @@
             <div class="contact-panel reveal">
                 <div>
                     <p class="eyebrow">Contact</p>
-                    <h2>Let's build something useful.</h2>
-                    <p>I am open to internship opportunities, project collaborations and software development discussions.</p>
+                    <h2>Let's build something <em class="serif-accent">useful.</em></h2>
+                    <p>I'm open to graduate software engineering and UI/UX roles, freelance design work and project collaborations.</p>
                 </div>
 
                 <div class="contact-links">
-                    <a href="mailto:vethump@gmail.com">
-                        <span>Email</span>
-                        <strong>vethump@gmail.com</strong>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/vethum-perera-3b71a5280/" target="_blank" rel="noopener noreferrer">
-                        <span>LinkedIn</span>
-                        <strong>vethum-perera</strong>
-                    </a>
-
-                    <a href="https://github.com/VethumPerera" target="_blank" rel="noopener noreferrer">
-                        <span>GitHub</span>
-                        <strong>github.com/VethumPerera</strong>
-                    </a>
+                    <a href="mailto:vethump@gmail.com"><span>Email</span><strong>vethump@gmail.com</strong></a>
+                    <a href="https://www.linkedin.com/in/vethum-perera-3b71a5280/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>vethum-perera</strong></a>
+                    <a href="https://github.com/VethumPerera" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>github.com/VethumPerera</strong></a>
                 </div>
             </div>
         </section>
     </main>
 
+
+    <!-- Design lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-inner" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+            <div class="lightbox-top">
+                <p><strong id="lightboxTitle">Design</strong> <span id="lightboxCount"></span></p>
+                <button class="icon-button" id="lightboxClose" type="button" aria-label="Close">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+                </button>
+            </div>
+            <div class="lightbox-stage">
+                <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Previous image">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
+                </button>
+                <img id="lightboxImage" src="" alt="">
+                <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Next image">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+                </button>
+            </div>
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+            <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+        </div>
+    </div>
+
     <footer class="footer">
         <div class="section-shell footer-inner">
             <p>© <span id="currentYear">2026</span> Vethum Perera</p>
-            <p>Built with HTML, CSS and JavaScript.</p>
+            <p>Designed and built by me with HTML, CSS and JavaScript.</p>
             <a href="#home">Back to top ↑</a>
         </div>
     </footer>
